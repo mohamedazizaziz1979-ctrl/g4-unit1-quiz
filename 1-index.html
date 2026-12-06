@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<title>Grade 4 · Unit 1 | The Five Senses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== متغيرات الألوان والمظهر (الوضع الليلي افتراضي + النهاري) ===== */
+:root,
+html[data-theme="dark"] {
+  --bg: #070B14;
+  --bg2: #0F172A;
+  --sf: rgba(20, 29, 52, 0.78);
+  --sf2: rgba(30, 41, 70, 0.85);
+  --sf3: #0D1426;
+  --line: rgba(148, 163, 210, 0.2);
+  --ink: #F4F7FF;
+  --mut: #9AA6CC;
+  --ac: #7C6CFF;
+  --ac2: #00D4FF;
+  --ac-soft: rgba(124, 108, 255, 0.2);
+  --ac2-soft: rgba(0, 212, 255, 0.16);
+  --pink: #FF5C8A;
+  --gold: #FFC94D;
+  --gold-soft: rgba(255, 201, 77, 0.16);
+  --ok: #2EE6A8;
+  --ok-soft: rgba(46, 230, 168, 0.16);
+  --no: #FF5C72;
+  --no-soft: rgba(255, 92, 114, 0.16);
+  --wa: #25D366;
+  --sh: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --r: 24px;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #EEF2FC;
+  --bg2: #FFFFFF;
+  --sf: rgba(255, 255, 255, 0.92);
+  --sf2: #F4F7FF;
+  --sf3: #FFFFFF;
+  --line: rgba(20, 30, 65, 0.13);
+  --ink: #121833;
+  --mut: #566085;
+  --ac: #6352F5;
+  --ac2: #0284C7;
+  --ac-soft: rgba(99, 82, 245, 0.14);
+  --ac2-soft: rgba(2, 132, 199, 0.12);
+  --pink: #E11D48;
+  --gold: #D97706;
+  --gold-soft: rgba(217, 119, 6, 0.14);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.14);
+  --no: #E11D48;
+  --no-soft: rgba(225, 29, 72, 0.13);
+  --wa: #16A34A;
+  --sh: 0 18px 45px rgba(45, 60, 130, 0.12);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-padding-top: 20px;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ===== الخلفية الهندسية المتدرجة ===== */
+.mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mesh i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.42;
+  animation: blob 18s ease-in-out infinite alternate;
+}
+
+.mesh i:nth-child(1) {
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, #7C6CFF, transparent 68%);
+  top: -15vw;
+  inset-inline-start: -10vw;
+}
+
+.mesh i:nth-child(2) {
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, #00D4FF, transparent 68%);
+  bottom: -10vw;
+  inset-inline-end: -8vw;
+  animation-delay: -6s;
+}
+
+.mesh i:nth-child(3) {
+  width: 35vw;
+  height: 35vw;
+  background: radial-gradient(circle, #FF5C8A, transparent 68%);
+  top: 40%;
+  inset-inline-start: 35%;
+  opacity: 0.25;
+  animation-delay: -11s;
+}
+
+html[data-theme="light"] .mesh i {
+  opacity: 0.22;
+}
+
+@keyframes blob {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(5vw, -4vh) scale(1.12); }
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 30%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 30%, #000 20%, transparent 78%);
+  opacity: 0.5;
+}
+
+/* ===== الأيقونات العائمة ===== */
+.fl {
+  position: fixed;
+  bottom: -70px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+  8% { opacity: var(--fo, 0.12); }
+  85% { opacity: var(--fo, 0.12); }
+  100% { transform: translateY(-118vh) rotate(340deg) scale(1.1); opacity: 0; }
+}
+
+/* ===== الهيكل العام ===== */
+.app {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 16px 16px 135px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-inline-end: 98px;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 17px;
+  min-width: 0;
+}
+
+.brand span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand .lg {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--ac), var(--ac2));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(124, 108, 255, 0.4);
+}
+
+/* أدوات التحكم العلوية الثابتة */
+.toggles {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  inset-inline-end: 14px;
+  z-index: 35;
+  display: flex;
+  gap: 8px;
+}
+
+.tgl, .menu {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--sf3);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s, border-color 0.2s, background-color 0.3s;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.tgl:hover, .menu:hover {
+  border-color: var(--ac);
+}
+
+.tgl:active, .menu:active {
+  transform: scale(0.92);
+}
+
+/* شارات الحالة */
+.badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--sf2);
+  border: 1px solid var(--line);
+}
+
+.chip.streak {
+  background: linear-gradient(135deg, rgba(255, 150, 60, 0.22), rgba(255, 90, 80, 0.22));
+  border-color: rgba(255, 160, 80, 0.5);
+  color: var(--gold);
+  animation: streakPop 0.4s ease;
+}
+
+.chip.timer {
+  font-variant-numeric: tabular-nums;
+  color: var(--ac2);
+  border-color: var(--ac2-soft);
+}
+
+.chip.timer.warn {
+  color: var(--no);
+  border-color: var(--no);
+  animation: pulseWarn 1s infinite;
+}
+
+@keyframes streakPop { 50% { transform: scale(1.12); } }
+@keyframes pulseWarn { 50% { opacity: 0.65; } }
+
+/* شريط التقدم ونقاط الأسئلة */
+.ptrack {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--sf2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.pfill {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ac), var(--ac2));
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.pfill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shine 2.2s linear infinite;
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.dots button {
+  flex: 1;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--sf2);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.dots button:hover { transform: scaleY(1.5); }
+.dots button.on { background: var(--ac); box-shadow: 0 0 10px var(--ac); }
+.dots button.ok { background: var(--ok); }
+.dots button.no { background: var(--no); }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+/* ===== شاشة البداية (Welcome Screen) ===== */
+.hero {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 26px 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--sh);
+  animation: enter 0.45s ease;
+  text-align: center;
+}
+
+.hero-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--ac), var(--ac2));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(124, 108, 255, 0.45);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 5.5vw, 28px);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.hero p {
+  margin: 0 auto 20px;
+  color: var(--mut);
+  font-size: 15px;
+  max-width: 440px;
+  line-height: 1.65;
+}
+
+.stats-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.st-box {
+  background: var(--sf2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 8px;
+}
+
+.st-box b {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ac2);
+}
+
+.st-box span {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 700;
+}
+
+.form-grp {
+  text-align: start;
+  margin-bottom: 16px;
+}
+
+.form-grp label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--mut);
+}
+
+.inp {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 15px;
+  border: 1.5px solid var(--line);
+  background: var(--sf2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.inp:focus {
+  border-color: var(--ac);
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.m-opt {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--sf2);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.m-opt.act {
+  border-color: var(--ac);
+  background: var(--ac-soft);
+  box-shadow: 0 6px 20px rgba(124, 108, 255, 0.2);
+}
+
+.m-opt strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.m-opt small {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 600;
+}
+
+.secs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.s-opt {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--sf2);
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.2s;
+}
+
+.s-opt.act {
+  border-color: var(--ac);
+  background: var(--ac-soft);
+  box-shadow: 0 6px 20px rgba(124, 108, 255, 0.2);
+}
+
+.s-opt b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.s-opt small {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 600;
+  direction: ltr;
+  display: block;
+}
+
+.resume-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--ac2-soft);
+  border: 1px dashed var(--ac2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: start;
+}
+
+.resume-box span {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.resume-box button {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--ac2);
+  color: #fff;
+  font: 800 13px "Cairo", sans-serif;
+  cursor: pointer;
+}
+
+/* ===== بطاقة السؤال ===== */
+.qcard {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--sh);
+  animation: enter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.qhead small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.flag-btn {
+  background: var(--sf2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mut);
+  transition: all 0.2s;
+}
+
+.flag-btn.on {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.passage { background: var(--sf2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; font: 600 15.5px/1.7 Cairo, sans-serif; text-align: left; color: var(--ink); }
+.en-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  direction: ltr;
+}
+
+.en {
+  direction: ltr;
+  text-align: left;
+  font-size: clamp(19px, 4.8vw, 24px);
+  font-weight: 800;
+  line-height: 1.55;
+  word-break: break-word;
+  flex: 1;
+}
+
+.spk-btn {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--sf2);
+  color: var(--ac2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.spk-btn:hover {
+  background: var(--ac2-soft);
+  border-color: var(--ac2);
+}
+
+.spk-btn:active {
+  transform: scale(0.9);
+}
+
+.q-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hintbtn {
+  background: var(--ac2-soft);
+  border: 1px solid var(--ac2);
+  padding: 7px 14px;
+  border-radius: 12px;
+  color: var(--ac2);
+  font: 700 13.5px "Cairo", sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s;
+}
+
+.hintbtn.rule {
+  background: var(--ac-soft);
+  border-color: var(--ac);
+  color: var(--ink);
+}
+
+.hintbtn:active {
+  transform: scale(0.96);
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  background: var(--sf2);
+  border: 1px dashed var(--ac2);
+  padding: 11px 14px;
+  border-radius: 14px;
+  animation: enter 0.25s ease;
+  line-height: 1.6;
+}
+
+/* الخيارات */
+.opts {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.opt {
+  direction: ltr;
+  text-align: left;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1.5px solid var(--line);
+  background: var(--sf);
+  color: var(--ink);
+  border-radius: 18px;
+  font: 600 15.5px/1.5 "Cairo", sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  word-break: break-word;
+}
+
+.opt:hover:not(:disabled) {
+  border-color: var(--ac);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(124, 108, 255, 0.22);
+}
+
+.opt:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.opt b {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ac), var(--ac2));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+.opt.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+  animation: okPulse 0.45s ease;
+}
+
+.opt.ok b {
+  background: var(--ok);
+  color: #fff;
+}
+
+.opt.no {
+  border-color: var(--no);
+  background: var(--no-soft);
+  animation: shake 0.4s ease;
+}
+
+.opt.no b {
+  background: var(--no);
+  color: #fff;
+}
+
+.opt:disabled {
+  cursor: default;
+}
+
+@keyframes shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes okPulse {
+  40% { transform: scale(1.02); }
+}
+
+/* التغذية الراجعة */
+.fb {
+  margin-top: 16px;
+  padding: 15px 17px;
+  border-radius: 18px;
+  animation: enter 0.3s ease;
+  border: 1px solid;
+}
+
+.fb.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+
+.fb.no {
+  background: var(--no-soft);
+  border-color: var(--no);
+}
+
+.fb strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16.5px;
+}
+
+.fb.ok strong { color: var(--ok); }
+.fb.no strong { color: var(--no); }
+
+.fb p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ===== شريط التنقل السفلي ===== */
+.dock {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 25;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(transparent, var(--bg) 35%);
+  pointer-events: none;
+}
+
+.dock-in {
+  pointer-events: auto;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--ac), var(--ac2));
+  color: #fff;
+  font: 800 15.5px "Cairo", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(90, 120, 255, 0.35);
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(90, 120, 255, 0.5);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  flex: none;
+  background: var(--sf3);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.btn.wa {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.32);
+}
+
+/* ===== شاشة النتيجة التحليلية ===== */
+.res {
+  text-align: center;
+  animation: enter 0.45s ease;
+}
+
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-weight: 900;
+  font-size: 14px;
+  margin-bottom: 8px;
+  border: 1px solid;
+}
+
+.ring {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  margin: 10px auto;
+}
+
+.ring svg.ring-svg {
+  transform: rotate(-90deg);
+}
+
+.ring .rc {
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+}
+
+.ring .num {
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--ac);
+  line-height: 1.1;
+}
+
+.ring small {
+  font-size: 13.5px;
+  color: var(--mut);
+  font-weight: 800;
+}
+
+.res h2 {
+  margin: 6px 0 4px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.res > p {
+  color: var(--mut);
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+
+/* بطاقات الإحصائيات الثلاث */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 8px;
+}
+
+.kpi strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.kpi span {
+  font-size: 12.5px;
+  color: var(--mut);
+  font-weight: 700;
+}
+
+.kpi.k-ok strong { color: var(--ok); }
+.kpi.k-no strong { color: var(--no); }
+.kpi.k-sk strong { color: var(--gold); }
+
+/* مؤشر المستوى */
+.lv {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 18px;
+  text-align: start;
+  margin-bottom: 16px;
+}
+
+.lv h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--mut);
+  font-weight: 800;
+}
+
+.lv-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  margin: 8px 0;
+  font-weight: 700;
+}
+
+.lv-row em {
+  font-style: normal;
+  width: 54px;
+  color: var(--ink);
+}
+
+.lv-row .tr {
+  flex: 1;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--sf2);
+  overflow: hidden;
+}
+
+.lv-row .tr i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ac), var(--ac2));
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+/* أزرار المشاركة السريعة */
+.share-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.retry-wrong-btn {
+  width: 100%;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--gold), #FF8A4C);
+  color: #141A33;
+  box-shadow: 0 12px 30px rgba(255, 201, 77, 0.28);
+}
+
+@media (max-width: 460px) {
+  .share-grid { grid-template-columns: 1fr; }
+}
+
+/* تبويبات مراجعة الإجابات */
+.rev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 12px;
+  text-align: start;
+}
+
+.rev-head h3 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--sf);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.act {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+
+.mis {
+  text-align: start;
+}
+
+.m {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.m.st-ok { border-inline-start-color: var(--ok); }
+.m.st-no { border-inline-start-color: var(--no); }
+.m.st-sk { border-inline-start-color: var(--gold); }
+
+.m-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--mut);
+}
+
+.m .en {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.m .ans-box {
+  direction: ltr;
+  text-align: left;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.m .u-no {
+  color: var(--no);
+  font-weight: 700;
+  text-decoration: line-through;
+  opacity: 0.9;
+}
+
+.m .u-sk {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.m .g {
+  color: var(--ok);
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.m p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--mut);
+  line-height: 1.55;
+}
+
+/* ===== القائمة الجانبية ===== */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 20, 0.65);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 40;
+}
+
+.scrim.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: min(86vw, 310px);
+  background: var(--sf3);
+  border-inline-end: 1px solid var(--line);
+  z-index: 41;
+  transform: translateX(105%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+}
+
+[dir="ltr"] .side {
+  transform: translateX(-105%);
+}
+
+.side.show {
+  transform: translateX(0);
+}
+
+.sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.side-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--sf2);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.cls-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--sf2);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.rule-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 14px;
+  direction: ltr;
+}
+
+.rule-tbl th, .rule-tbl td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.rule-tbl th {
+  background: var(--sf2);
+  color: var(--ac2);
+  font-weight: 800;
+}
+
+.rule-sec {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold);
+  margin: 12px 0 6px;
+}
+
+/* ===== عناصر القائمة الجانبية ===== */
+.sh span {
+  font-size: 13px;
+  color: var(--ac2);
+  background: var(--sf2);
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-weight: 800;
+}
+
+.grp-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--sf);
+  color: var(--ink);
+  border-radius: 15px;
+  font: 800 14px "Cairo", sans-serif;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.cv {
+  transition: transform 0.25s;
+}
+
+.grp.open .cv {
+  transform: rotate(180deg);
+}
+
+.grp-b {
+  display: none;
+  padding-top: 6px;
+}
+
+.grp.open .grp-b {
+  display: block;
+}
+
+.it {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  border-radius: 12px;
+  cursor: pointer;
+  font: 600 13px "Cairo", sans-serif;
+  text-align: start;
+}
+
+.it:hover {
+  background: var(--sf2);
+}
+
+.it.cur {
+  background: var(--ac-soft);
+  font-weight: 800;
+}
+
+.it .n {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.it.ok .n {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #062319;
+}
+
+.it.no .n {
+  background: var(--no);
+  border-color: var(--no);
+  color: #fff;
+}
+
+.it span.txt {
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  opacity: 0.9;
+}
+
+/* ===== الإشعارات ونافذة القواعد ===== */
+.toast {
+  position: fixed;
+  top: calc(66px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 60;
+  background: var(--sf3);
+  border: 1px solid var(--ac2);
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-bg.show {
+  display: grid;
+  animation: enter 0.25s ease;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--sh);
+}
+
+.modal-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.modal-hd h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inp.bad { border-color: var(--no); box-shadow: 0 0 0 3px var(--no-soft); }
+.name-err { display: none; color: var(--no); font-size: 12.5px; font-weight: 700; margin-top: 6px; line-height: 1.5; }
+.modal-card { max-height: 88vh; }
+.les-p { font-size: 13.8px; line-height: 1.85; margin: 6px 0; color: var(--ink); }
+.les-ex { direction: ltr; text-align: left; background: var(--sf2); border: 1px solid var(--line); border-inline-start: 4px solid var(--ac2); border-radius: 12px; padding: 9px 12px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+.les-ex b { color: var(--ok); }
+.les-ex s { color: var(--no); }
+.les-tip { background: var(--gold-soft); border: 1px dashed var(--gold); border-radius: 12px; padding: 9px 12px; margin: 8px 0; font-size: 13.3px; line-height: 1.75; }
+.les-steps { margin: 6px 0; padding-inline-start: 22px; font-size: 13.8px; line-height: 1.9; }
+
+.send-st { font-size: 13px; font-weight: 700; margin: 0 0 12px; color: var(--mut); }
+.send-st.ok { color: var(--ok); }
+.send-st.err { color: var(--no); }
+.send-st.prac { color: var(--ink); background: rgba(124, 108, 255, 0.14); border: 1px solid rgba(124, 108, 255, 0.38); border-radius: 12px; padding: 10px 12px; text-align: center; }
+.send-st button { margin-inline-start: 8px; padding: 4px 12px; border-radius: 10px; border: 1px solid var(--no); background: transparent; color: var(--no); font: 800 12.5px Cairo, sans-serif; cursor: pointer; }
+
+@media (min-width: 768px) {
+  .side {
+    transform: translateX(0) !important;
+  }
+  .scrim, .menu, .side-close {
+    display: none !important;
+  }
+  body {
+    padding-inline-start: 315px;
+  }
+  .dock {
+    inset-inline-start: 315px;
+  }
+  .topbar {
+    padding-inline-end: 94px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="mesh"><i></i><i></i><i></i></div>
+<div class="grid-bg"></div>
+<div id="floaters"></div>
+<canvas id="fx" style="position:fixed;inset:0;z-index:50;pointer-events:none"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- نافذة مرجع القواعد السريع -->
+<div class="modal-bg" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="modal-card">
+    <div class="modal-hd">
+      <h3 id="rulesTitle">📘 ملخص الدرس: The Five Senses</h3>
+      <button type="button" class="cls-btn" data-close-rules="1" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="rule-sec">1. Words to remember — الحواس الخمس</div>
+    <div class="les-ex" dir="ltr" style="text-align:left"><b>see</b> with our <b>eyes</b><br><b>hear</b> with our <b>ears</b><br><b>smell</b> with our <b>nose</b><br><b>taste</b> with our <b>tongue</b><br><b>touch</b> with our <b>hands</b><br>Our five <b>senses</b> help us understand the world and stay <b>safe</b>.</div>
+    <div class="rule-sec">2. Present simple — he / she / it</div>
+    <div class="les-ex" dir="ltr" style="text-align:left">Add <b>-s</b>: He <b>plays</b> football. She <b>sleeps</b> early.<br>Add <b>-es</b> after o, ch, sh, ss: He <b>goes</b> to school. She <b>brushes</b> her teeth.<br>Change <b>y</b> to <b>-ies</b>: She <b>carries</b> her bag.<br>With I / you / we / they: Some children <b>play</b> sports.</div>
+    <div class="rule-sec">3. Questions and negatives</div>
+    <div class="les-ex" dir="ltr" style="text-align:left"><b>Does</b> he play football? — Yes, he does.<br>He <b>doesn't</b> play football.<br><b>Do</b> they play? — No, they don't.</div>
+    <div class="rule-sec">4. Sequence words — كلمات الترتيب</div>
+    <div class="les-ex" dir="ltr" style="text-align:left"><b>First</b> I get up. <b>Then</b> I brush my teeth. <b>Next</b> I have breakfast. <b>After that</b> I go to school. <b>Finally</b> I do my homework.</div>
+    <div class="rule-sec">5. Tip</div>
+    <div class="les-tip" dir="ltr" style="text-align:left">Look for the time word in the sentence: <b>every day</b>, <b>always</b>, <b>usually</b> → present simple. Then check the subject: he / she / it takes <b>-s</b>.</div>
+  </div>
+</div>
+
+<div class="toggles">
+  <button type="button" class="tgl" id="sndBtn" aria-label="تبديل الصوت" title="الصوت"></button>
+  <button type="button" class="tgl" id="thmBtn" aria-label="تبديل المظهر" title="المظهر الليلي/النهاري"></button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side" aria-label="قائمة الأسئلة"></aside>
+<main class="app" id="app"></main>
+<div class="dock" id="dock"></div>
+
+<script>
+"use strict";
+
+/* ===== رابط Google Apps Script (Web App) لإرسال النتائج إلى Google Sheets =====
+   الصق هنا الرابط الذي ينتهي بـ /exec بعد نشر ملف Code.gs. اتركه فارغًا لإيقاف الإرسال. */
+var SHEETS_URL = "https://script.google.com/macros/s/AKfycby7rhYPzBl8BN7v5hCRZVFjevHOCuNouAnOIXgcOa5W1zfgiANKoifreV2CoL5MJaPuqA/exec";   /* نسخة مستضافة خارج جوجل: الإرسال عبر هذا الرابط */
+
+/* ================= مكتبة الأيقونات المدمجة المباشرة (تعمل في كل المتصفحات) ================= */
+var ICONS = {
+  "i-quote": '<path fill="currentColor" d="M10 7H6a4 4 0 0 0-4 4v6h7v-7H6.5A2.5 2.5 0 0 1 9 7.5V7h1zm12 0h-4a4 4 0 0 0-4 4v6h7v-7h-2.5A2.5 2.5 0 0 1 21 7.5V7h1z"/>',
+  "i-chat": '<path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/>',
+  "i-star": '<path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/>',
+  "i-cap": '<path fill="currentColor" d="M12 3L1 8l11 5 9-4.1V15h2V8L12 3zm-7 9.7V17c0 1.7 3.1 4 7 4s7-2.3 7-4v-4.3l-7 3.2-7-3.2z"/>',
+  "i-book": '<path fill="currentColor" d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v6l-1-.8L9 10V4z"/>',
+  "i-spark": '<path fill="currentColor" d="M12 2l1.8 5.7L19 9l-5.2 1.3L12 16l-1.8-5.7L5 9l5.2-1.3L12 2zm7 11l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6zM5 14l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>',
+  "i-globe": '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3.1a15 15 0 0 0-1.3-3.3A8 8 0 0 1 19 8zM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.4 16.4 0 0 0 0 4H4.3zm.7 2h3.1a15 15 0 0 0 1.3 3.3A8 8 0 0 1 5 16zm3.1-8H5a8 8 0 0 1 4.4-3.3A15 15 0 0 0 8.1 8zM12 20a13 13 0 0 1-1.9-4h3.8A13 13 0 0 1 12 20zm2.3-6H9.7a14.4 14.4 0 0 1 0-4h4.6a14.4 14.4 0 0 1 0 4zm.3 5.3A15 15 0 0 0 15.9 16H19a8 8 0 0 1-4.4 3.3zm1.9-7.3a16.4 16.4 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z"/>',
+  "i-moon": '<path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  "i-sun": '<path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-15v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+  "i-vol": '<path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>',
+  "i-mute": '<path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.5-2.5-1.4-1.4-2.5 2.5-2.5-2.5-1.4 1.4 2.5 2.5-2.5 2.5 1.4 1.4 2.5-2.5 2.5 2.5 1.4-1.4-2.5-2.5z"/>',
+  "i-clock": '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-1 1.7L11 13.5V7h2v5.4z"/>',
+  "i-flag": '<path fill="currentColor" d="M6 3v18H4V3h2zm2 1h11l-2.2 5L19 14H8V4z"/>',
+  "i-wa": '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4-.1.7.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.8-.1 1.4z"/>',
+  "i-redo": '<path fill="currentColor" d="M12 5V1L7 6l5 5V7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"/>',
+  "i-ear": '<path fill="currentColor" d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z"/>',
+  "i-award": '<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V22l4-2 4 2v-7.26A7 7 0 0 0 12 2zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>'
+};
+
+function ic(name, size) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+}
+
+/* ================= البيانات التعليمية ================= */
+/* ===== الأقسام وبنوك الأسئلة ===== */
+var SECTIONS = {
+  vocab:   { key: "vocab",   ar: "اختبار على معاني المفردات", short: "معاني المفردات", en: "Vocabulary meanings" },
+  grammar: { key: "grammar", ar: "اختبار على القواعد", short: "القواعد", en: "Grammar" }
+};
+var LV = ["القسم"];
+var SIZES = [50];
+var STARTS = [0];
+var BANK = {
+  vocab: [{"lv": 0, "s": "We taste food with our ______.", "a": "tongue", "o": ["tongue", "nose", "ears", "hands"], "e": "Your tongue is the part in your mouth that tastes food.", "h": "", "p": "", "k": 0, "src": "AMO p.23"}, {"lv": 0, "s": "We touch soft and hard things with our ______.", "a": "hands", "o": ["hands", "eyes", "tongue", "ears"], "e": "You touch and feel things with your hands.", "h": "", "p": "", "k": 0, "src": "AMO p.53"}, {"lv": 0, "s": "We hear music and voices with our ______.", "a": "ears", "o": ["ears", "eyes", "nose", "tongue"], "e": "Ears are the parts of the body that hear sounds.", "h": "", "p": "", "k": 0, "src": "AMO p.53"}, {"lv": 0, "s": "We see colours and shapes with our ______.", "a": "eyes", "o": ["eyes", "ears", "hands", "nose"], "e": "Eyes are the parts of the body that see.", "h": "", "p": "", "k": 0, "src": "AMO p.27"}, {"lv": 0, "s": "We smell flowers in the garden with our ______.", "a": "nose", "o": ["nose", "ears", "tongue", "hands"], "e": "Your nose smells things.", "h": "", "p": "", "k": 0, "src": "AMO p.23"}, {"lv": 0, "s": "Our five ______ help us understand the world around us.", "a": "senses", "o": ["senses", "books", "neighbours", "toys"], "e": "Sight, hearing, smell, taste and touch are the five senses. They help us learn and stay safe.", "h": "", "p": "", "k": 0, "src": "GEM p.28"}, {"lv": 0, "s": "Our amazing senses help us stay ______.", "a": "safe", "o": ["safe", "busy", "far", "slow"], "e": "Senses warn us about danger, for example smoke, so they keep us safe.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "If we smell ______, we know there is a fire.", "a": "smoke", "o": ["smoke", "noise", "colour", "shape"], "e": "Smoke comes from a fire. Smelling it warns us of danger.", "h": "", "p": "", "k": 0, "src": "AMO p.23"}, {"lv": 0, "s": "Butterflies are ______. They have many bright colours.", "a": "colourful", "o": ["colourful", "delicious", "hard", "scary"], "e": "Colourful means full of bright colours.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "I can hear music and ______ with my ears.", "a": "voices", "o": ["voices", "shapes", "sweets", "coins"], "e": "A voice is the sound a person makes when they speak or sing.", "h": "", "p": "", "k": 0, "src": "AMO p.53"}, {"lv": 0, "s": "This soup is hot. It hurts my ______.", "a": "tongue", "o": ["tongue", "neck", "feet", "nose"], "e": "You taste the hot soup with your tongue, so that is what hurts.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Senses help us ______ the world around us.", "a": "understand", "o": ["understand", "play", "carry", "drink"], "e": "Understand means to know how something works or what it means.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "You use your sense of ______ to listen to music.", "a": "hearing", "o": ["hearing", "smell", "sight", "touch"], "e": "Hearing is the sense you use for sounds like music.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The word 'amazing' means ______.", "a": "wonderful", "o": ["wonderful", "tired", "free", "sad"], "e": "Amazing and wonderful both mean very good or surprising.", "h": "", "p": "", "k": 0, "src": "AMO p.26"}, {"lv": 0, "s": "The word 'important' means ______.", "a": "useful", "o": ["useful", "bad", "hard", "small"], "e": "Something important matters a lot; useful has the same meaning here.", "h": "", "p": "", "k": 0, "src": "BBB p.19"}, {"lv": 0, "s": "I taste ______ food with my tongue.", "a": "delicious", "o": ["delicious", "hard", "loud", "huge"], "e": "Delicious means tasting very good.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sami can hear the birds ______ in the garden.", "a": "singing", "o": ["singing", "tasting", "touching", "smelling"], "e": "Birds sing, so we hear them singing.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "'Excellent' means very ______.", "a": "good", "o": ["good", "slow", "late", "hungry"], "e": "Excellent is a strong word for very good.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Healthy food gives us ______ for the day.", "a": "energy", "o": ["energy", "sweets", "time", "habits"], "e": "Energy is the power your body gets from good food to move and learn.", "h": "", "p": "", "k": 0, "src": "GEM p.61"}, {"lv": 0, "s": "Sarah ______ her teeth twice a day.", "a": "brushes", "o": ["brushes", "gives", "cooks", "exercises"], "e": "You brush your teeth to keep them clean.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "We play sports during ______ time at school.", "a": "break", "o": ["break", "study", "class", "reading"], "e": "Break time is the free time between lessons.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "When you are healthy, you ______ well at school.", "a": "do", "o": ["do", "brush", "carry", "drink"], "e": "Do well means to get good results.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Getting enough sleep helps our mind stay ______.", "a": "sharp", "o": ["sharp", "weak", "lazy", "busy"], "e": "A sharp mind thinks quickly and clearly.", "h": "", "p": "", "k": 0, "src": "AMO p.57"}, {"lv": 0, "s": "She ______ vitamins every morning.", "a": "takes", "o": ["takes", "touches", "hears", "helps"], "e": "We take vitamins or medicine; we do not touch or hear them.", "h": "", "p": "", "k": 0, "src": "AMO p.58"}, {"lv": 0, "s": "Sleeping early, exercising and eating fresh vegetables are healthy ______.", "a": "habits", "o": ["habits", "subjects", "senses", "stories"], "e": "A habit is something you do often, almost every day.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "For breakfast, Sarah drinks ______.", "a": "orange juice", "o": ["orange juice", "tea", "milk", "coffee"], "e": "The text says Sarah drinks orange juice and eats eggs and brown bread.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah eats eggs and ______ bread for breakfast.", "a": "brown", "o": ["brown", "short", "strong", "simple"], "e": "Brown bread is the healthy bread named in the text.", "h": "", "p": "", "k": 0, "src": "AMO p.62 / BBB p.45 / GEM p.32"}, {"lv": 0, "s": "Vegetables and fruit give us important ______.", "a": "vitamins", "o": ["vitamins", "sweets", "coins", "voices"], "e": "Vitamins are the good things in fruit and vegetables that keep the body healthy.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah does not eat too many ______.", "a": "sweets", "o": ["sweets", "vegetables", "vitamins", "fruits"], "e": "Sweets are sugary food; the text says Sarah does not eat too many of them.", "h": "", "p": "", "k": 0, "src": "GEM p.31"}, {"lv": 0, "s": "They grow fresh ______ in the garden.", "a": "vegetables", "o": ["vegetables", "coins", "voices", "shapes"], "e": "Vegetables like carrots and tomatoes are grown in a garden.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The word 'simple' means ______.", "a": "easy", "o": ["easy", "hard", "late", "tall"], "e": "Simple exercises are easy ones, not difficult.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah is a ______ girl.", "a": "10-year-old", "o": ["10-year-old", "10-years-old", "10 year olds", "10-years"], "e": "When the age comes before the noun we say 'a 10-year-old girl'.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "You can have a ______ between breakfast and lunch.", "a": "snack", "o": ["snack", "dinner", "colour", "breath"], "e": "A snack is a small amount of food between meals.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "I follow the same ______ every day.", "a": "routine", "o": ["routine", "sense", "home", "sleep"], "e": "A daily routine is the order of things you do every day.", "h": "", "p": "", "k": 0, "src": "AMO p.50 / GEM p.45"}, {"lv": 0, "s": "The two pictures are not different. They are the ______.", "a": "same", "o": ["same", "strong", "late", "clever"], "e": "The same means not different.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "I ______ at 7:00 to be ready for the party.", "a": "get dressed", "o": ["get dressed", "sleep", "exercise", "lose"], "e": "Get dressed means to put your clothes on.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "She has a healthy breakfast, ______ milk and fruit.", "a": "including", "o": ["including", "laughing", "paying", "shaking"], "e": "Including means the breakfast has milk and fruit in it.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Fresh fruit and vegetables are good for your ______.", "a": "body", "o": ["body", "pocket", "market", "sound"], "e": "Your body is the whole of you, and good food keeps it healthy.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah sleeps for nine hours every night to get ______ sleep.", "a": "enough", "o": ["enough", "greedy", "jingling", "colourful"], "e": "Enough sleep means as much sleep as the body needs.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "He has a lot of ______, so he can run and play all day.", "a": "energy", "o": ["energy", "soup", "coins", "smoke"], "e": "Energy is the strength that lets you run and play.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Goha was very ______, but he did not have enough money to buy food.", "a": "hungry", "o": ["hungry", "thirsty", "free", "strong"], "e": "Hungry means wanting to eat.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The word 'owner' means someone who ______ something.", "a": "has", "o": ["has", "sells", "cooks", "loses"], "e": "The owner is the person who has the restaurant.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The word 'jingling' means a light, ______ sound.", "a": "ringing", "o": ["ringing", "loud", "hard", "sad"], "e": "Jingling is the light ringing sound coins make.", "h": "", "p": "", "k": 0, "src": "AMO p.58"}, {"lv": 0, "s": "The word 'share' means to give some of what you have to ______.", "a": "others", "o": ["others", "yourself", "nobody", "coins"], "e": "Sharing means letting other people have some too.", "h": "", "p": "", "k": 0, "src": "BBB p.29"}, {"lv": 0, "s": "The word 'greedy' means always wanting ______ than what is needed.", "a": "more", "o": ["more", "less", "nothing", "small"], "e": "A greedy person always wants more.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The restaurant ______ was greedy and asked Goha to pay.", "a": "owner", "o": ["owner", "voice", "pocket", "snack"], "e": "The owner is the man who has the restaurant.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Goha took out a few ______ from his pocket.", "a": "coins", "o": ["coins", "sweets", "shapes", "pockets"], "e": "Coins are small pieces of money.", "h": "", "p": "", "k": 0, "src": "GEM p.39"}, {"lv": 0, "s": "He took out a few coins from his ______.", "a": "pocket", "o": ["pocket", "market", "soup", "breath"], "e": "A pocket is the small bag in your clothes where you keep money.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "He closed his eyes and took a deep ______.", "a": "breath", "o": ["breath", "soup", "coin", "voice"], "e": "Take a deep breath means to breathe in slowly and fully.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "______, he smelled something wonderful.", "a": "Suddenly", "o": ["Suddenly", "Finally", "Usually", "Never"], "e": "Suddenly means it happened quickly and without warning.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / BBB p.31 / GEM p.39"}, {"lv": 0, "s": "Goha was walking through the ______.", "a": "market", "o": ["market", "pocket", "restaurant window", "soup"], "e": "A market is a place where people buy and sell food.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "The delicious ______ was coming from the restaurant window.", "a": "soup", "o": ["soup", "coins", "voice", "shape"], "e": "The story says the smell of the soup came from the window.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The owner laughed at Goha's ______ answer.", "a": "clever", "o": ["clever", "greedy", "hungry", "late"], "e": "Clever means quick at thinking of good ideas.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "This wonderful smell makes me feel ______ hungry.", "a": "less", "o": ["less", "more", "very", "too"], "e": "Less hungry means not as hungry as before.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "The time and place of a story is called the ______.", "a": "setting", "o": ["setting", "problem", "ending", "character"], "e": "The setting tells when and where the story happens.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The people and animals in a story are the ______.", "a": "characters", "o": ["characters", "senses", "habits", "routines"], "e": "Characters are the people or animals in a story.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Something that goes wrong in a story is the ______.", "a": "problem", "o": ["problem", "setting", "ending", "character"], "e": "The problem is what goes wrong and has to be fixed.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The opposite of 'early' is ______.", "a": "late", "o": ["late", "strong", "sharp", "simple"], "e": "Early and late are opposites.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The opposite of 'strong' is ______.", "a": "weak", "o": ["weak", "delicious", "boring", "sharp"], "e": "Strong and weak are opposites.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The opposite of 'healthy' is ______.", "a": "unhealthy", "o": ["unhealthy", "colourful", "beautiful", "heavy"], "e": "Unhealthy means not good for your health.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The opposite of 'soft' is ______.", "a": "hard", "o": ["hard", "delicious", "colourful", "loud"], "e": "Soft and hard are opposites.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "A clever boy has a sharp ______.", "a": "mind", "o": ["mind", "body", "sleep", "food"], "e": "A sharp mind thinks well.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Fruit is my favourite healthy ______.", "a": "snack", "o": ["snack", "soup", "routine", "subject"], "e": "A snack is food you eat between meals.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Shady eats a good ______ every morning to have energy.", "a": "breakfast", "o": ["breakfast", "dinner", "snack", "lunch"], "e": "Breakfast is the first meal of the day.", "h": "", "p": "", "k": 0, "src": "AMO p.36"}, {"lv": 0, "s": "Nilly was very ______, but she had no money.", "a": "hungry", "o": ["hungry", "free", "strong", "clever"], "e": "Hungry means wanting to eat.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Food that helps my body stay healthy is ______ food.", "a": "healthy", "o": ["healthy", "greedy", "jingling", "sudden"], "e": "Healthy food keeps the body strong.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "My favourite healthy ______ are apple and nuts between meals.", "a": "snacks", "o": ["snacks", "routines", "senses", "voices"], "e": "Snacks are small things you eat between meals.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "There is a ______ day in the school garden today.", "a": "beautiful", "o": ["beautiful", "greedy", "hard", "late"], "e": "The lesson begins: What a beautiful day in the school garden!.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "We learn about our ______ senses.", "a": "amazing", "o": ["amazing", "unhealthy", "greedy", "late"], "e": "Amazing means wonderful.", "h": "", "p": "", "k": 0, "src": "AMO p.25 / GEM p.26"}, {"lv": 0, "s": "I can smell the flowers and see the colourful ______.", "a": "butterflies", "o": ["butterflies", "pockets", "coins", "voices"], "e": "Butterflies are the insects with bright wings.", "h": "", "p": "", "k": 0, "src": "AMO p.23"}, {"lv": 0, "s": "Our senses work ______ every day.", "a": "together", "o": ["together", "greedy", "alone", "late"], "e": "Together means all of them at the same time.", "h": "", "p": "", "k": 0, "src": "BBB p.19"}, {"lv": 0, "s": "Your ______ helps you think and learn.", "a": "mind", "o": ["mind", "pocket", "soup", "coin"], "e": "The mind is the part of you that thinks.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "We should drink plenty of ______ every day.", "a": "water", "o": ["water", "sweets", "coins", "soup"], "e": "The books say drink plenty of water between classes.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "A ______ is a small amount of food you eat between meals.", "a": "snack", "o": ["snack", "dinner", "shower", "routine"], "e": "A snack is small food between meals.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "He is a ______ boy. He always finds a good answer.", "a": "clever", "o": ["clever", "greedy", "hungry", "weak"], "e": "Clever means good at thinking.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "We have ______ senses.", "a": "five", "o": ["five", "three", "four", "six"], "e": "Sight, hearing, smell, taste and touch are the five senses.", "h": "", "p": "", "k": 0, "src": "BBB p.41 / GEM p.28"}],
+  grammar: [{"lv": 0, "s": "He ______ his teeth twice a day.", "a": "brushes", "o": ["brushes", "brush", "brushing", "brushed"], "e": "With he/she/it in the present simple we add -es to verbs ending in sh: brush → brushes.", "h": "", "p": "", "k": 0, "src": "AMO p.30 / GEM p.29"}, {"lv": 0, "s": "She ______ her mother every day.", "a": "helps", "o": ["helps", "help", "helping", "is helping"], "e": "With she we add -s: help → helps.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "He ______ early every night.", "a": "sleeps", "o": ["sleeps", "sleep", "sleeping", "slept"], "e": "With he we add -s: sleep → sleeps.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "My brother ______ football every day.", "a": "plays", "o": ["plays", "play", "played", "playing"], "e": "My brother = he, so play → plays.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "He ______ to school early every day.", "a": "goes", "o": ["goes", "go", "going", "to go"], "e": "Verbs ending in o take -es: go → goes.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "She ______ her backpack every day.", "a": "carries", "o": ["carries", "carry", "carried", "carrying"], "e": "A verb ending in a consonant + y changes y to ies: carry → carries.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Some children ______ sports after school.", "a": "play", "o": ["play", "plays", "playing", "played"], "e": "Children is plural, so we use the verb without -s.", "h": "", "p": "", "k": 0, "src": "BBB p.24"}, {"lv": 0, "s": "The nurse ______ sick people.", "a": "helps", "o": ["helps", "help", "helping", "helped"], "e": "The nurse = she, so help → helps.", "h": "", "p": "", "k": 0, "src": "AMO p.59"}, {"lv": 0, "s": "He ______ stories in English class.", "a": "reads", "o": ["reads", "read", "reading", "is reading"], "e": "With he we add -s: read → reads.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "She ______ for nine hours every night.", "a": "sleeps", "o": ["sleeps", "sleep", "sleeping", "slept"], "e": "With she we add -s: sleep → sleeps.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The baby ______ when he is hungry.", "a": "cries", "o": ["cries", "cry", "crying", "cried"], "e": "A verb ending in consonant + y changes to ies: cry → cries.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The restaurant ______ at 9 a.m.", "a": "opens", "o": ["opens", "open", "opening", "opened"], "e": "The restaurant = it, so open → opens.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah ______ up early at 6 a.m.", "a": "wakes", "o": ["wakes", "wake", "waking", "woke"], "e": "Sarah = she, so wake → wakes.", "h": "", "p": "", "k": 0, "src": "GEM p.31"}, {"lv": 0, "s": "Sarah ______ orange juice for breakfast.", "a": "drinks", "o": ["drinks", "drink", "drinking", "drank"], "e": "Sarah = she, so drink → drinks.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The children ______ their grandparents every Friday.", "a": "visit", "o": ["visit", "visits", "visiting", "visited"], "e": "The children is plural, so we use visit without -s.", "h": "", "p": "", "k": 0, "src": "GEM p.33"}, {"lv": 0, "s": "Omar ______ his grandparents every Friday.", "a": "visits", "o": ["visits", "visit", "visiting", "visited"], "e": "Omar = he, so visit → visits.", "h": "", "p": "", "k": 0, "src": "GEM p.33"}, {"lv": 0, "s": "Mona and Menna ______ their teacher at school.", "a": "help", "o": ["help", "helps", "helping", "helped"], "e": "Two people = they, so we use help without -s.", "h": "", "p": "", "k": 0, "src": "GEM p.33"}, {"lv": 0, "s": "Lara ______ the kitchen at night.", "a": "cleans", "o": ["cleans", "clean", "cleaning", "cleaned"], "e": "Lara = she, so clean → cleans.", "h": "", "p": "", "k": 0, "src": "GEM p.33"}, {"lv": 0, "s": "Ahmed ______ a cartoon before bed.", "a": "watches", "o": ["watches", "watch", "watching", "watched"], "e": "Verbs ending in ch take -es: watch → watches.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Radwa ______ her room every morning.", "a": "tidies", "o": ["tidies", "tidy", "tidying", "tidied"], "e": "A verb ending in consonant + y changes to ies: tidy → tidies.", "h": "", "p": "", "k": 0, "src": "GEM p.33"}, {"lv": 0, "s": "She ______ an apple every day.", "a": "eats", "o": ["eats", "eat", "eating", "ate"], "e": "With she we add -s: eat → eats.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Hazem ______ to his grandparents every weekend.", "a": "goes", "o": ["goes", "go", "going", "went"], "e": "Verbs ending in o take -es: go → goes.", "h": "", "p": "", "k": 0, "src": "GEM p.34"}, {"lv": 0, "s": "My dad ______ at the hospital.", "a": "works", "o": ["works", "working", "work", "to work"], "e": "My dad = he, so work → works.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Hani ______ up early at 6 a.m. every day.", "a": "wakes", "o": ["wakes", "wake", "waking", "woke"], "e": "Hani = he, so wake → wakes.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Amira ______ fresh fruit every day.", "a": "eats", "o": ["eats", "eat", "eating", "ate"], "e": "Amira = she, so eat → eats.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "She ______ her room every Friday.", "a": "cleans", "o": ["cleans", "clean", "cleaning", "cleaned"], "e": "With she we add -s: clean → cleans.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sam ______ a book every night.", "a": "reads", "o": ["reads", "read", "reading", "is reading"], "e": "Sam = he, so read → reads.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "He ______ some exercises in the morning.", "a": "does", "o": ["does", "do", "doing", "done"], "e": "With he we say does, not do.", "h": "", "p": "", "k": 0, "src": "AMO p.35"}, {"lv": 0, "s": "Sarah ______ a shower every day.", "a": "takes", "o": ["takes", "take", "taking", "took"], "e": "Sarah = she, so take → takes.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The boy ______ sports in the park every Friday.", "a": "plays", "o": ["plays", "play", "played", "playing"], "e": "The boy = he, so play → plays.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Every day, I ______ my teeth before I go to bed.", "a": "brush", "o": ["brush", "brushes", "brushing", "brushed"], "e": "With I we use the verb without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "They ______ to school every day.", "a": "go", "o": ["go", "goes", "going", "went"], "e": "With they we use the verb without -s.", "h": "", "p": "", "k": 0, "src": "BBB p.26"}, {"lv": 0, "s": "We ______ our hands before eating.", "a": "wash", "o": ["wash", "washes", "washing", "washed"], "e": "With we we use the verb without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "We ______ plenty of water every morning.", "a": "drink", "o": ["drink", "drinks", "to drink", "drinking"], "e": "With we we use the verb without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Yara and Rana ______ their mother in the kitchen.", "a": "help", "o": ["help", "helps", "helping", "helped"], "e": "Two people = they, so help without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Healthy foods ______ me energy.", "a": "give", "o": ["give", "gives", "giving", "gave"], "e": "Healthy foods is plural, so give without -s.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "Farmers ______ many crops in Egypt.", "a": "grow", "o": ["grow", "grows", "growing", "grew"], "e": "Farmers is plural, so grow without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Tourists ______ camels near Giza.", "a": "ride", "o": ["ride", "rides", "riding", "rode"], "e": "Tourists is plural, so ride without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Salma and I ______ the school bus every morning.", "a": "take", "o": ["take", "takes", "taking", "took"], "e": "Salma and I = we, so take without -s.", "h": "", "p": "", "k": 0, "src": "AMO p.59"}, {"lv": 0, "s": "My grandfather ______ coffee in the morning.", "a": "drinks", "o": ["drinks", "drink", "drinking", "drank"], "e": "My grandfather = he, so drink → drinks.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The children ______ football every Monday.", "a": "play", "o": ["play", "plays", "playing", "played"], "e": "The children is plural, so play without -s.", "h": "", "p": "", "k": 0, "src": "GEM p.33"}, {"lv": 0, "s": "She ______ a cake every day.", "a": "makes", "o": ["makes", "make", "making", "made"], "e": "With she we add -s: make → makes.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "My brother and I ______ TV in the evening.", "a": "watch", "o": ["watch", "watches", "watching", "watched"], "e": "My brother and I = we, so watch without -s.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "He ______ to the club on Friday.", "a": "goes", "o": ["goes", "go", "going", "went"], "e": "Verbs ending in o take -es: go → goes.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "She ______ up at 6 a.m. every day.", "a": "gets", "o": ["gets", "get", "getting", "got"], "e": "With she we add -s: get → gets.", "h": "", "p": "", "k": 0, "src": "BBB p.23"}, {"lv": 0, "s": "She ______ her car every day.", "a": "washes", "o": ["washes", "wash", "washing", "washed"], "e": "Verbs ending in sh take -es: wash → washes.", "h": "", "p": "", "k": 0, "src": "BBB p.23"}, {"lv": 0, "s": "He ______ short stories before going to bed.", "a": "reads", "o": ["reads", "read", "reading", "is reading"], "e": "With he we add -s: read → reads.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "I ______ ten years old.", "a": "am", "o": ["am", "is", "are", "be"], "e": "With I we use am.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "He ______ happy today.", "a": "is", "o": ["is", "am", "are", "be"], "e": "With he/she/it we use is.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "They ______ cute.", "a": "are", "o": ["are", "am", "is", "be"], "e": "With you/we/they we use are.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "Mariam ______ my best friend.", "a": "is", "o": ["is", "am", "are", "be"], "e": "Mariam = she, so we use is.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "They ______ healthy and strong.", "a": "are", "o": ["are", "am", "is", "be"], "e": "They takes are.", "h": "", "p": "", "k": 0, "src": "AMO p.33"}, {"lv": 0, "s": "______, I wake up early at 6:00 a.m. and brush my teeth.", "a": "First", "o": ["First", "Finally", "Next", "After that"], "e": "First comes at the beginning of a routine.", "h": "", "p": "", "k": 0, "src": "AMO p.50 / GEM p.44"}, {"lv": 0, "s": "______, I have a healthy breakfast, including milk and fruit.", "a": "Next", "o": ["Next", "Finally", "First", "Then"], "e": "Next comes after the first action.", "h": "", "p": "", "k": 0, "src": "BBB p.36"}, {"lv": 0, "s": "______, I go to school, where I study and play with my friends.", "a": "Then", "o": ["Then", "Finally", "First", "Next"], "e": "Then shows the action that follows.", "h": "", "p": "", "k": 0, "src": "BBB p.36"}, {"lv": 0, "s": "______, I do my homework and then play sports for one hour.", "a": "After that", "o": ["After that", "First", "Next", "Finally"], "e": "After that comes after a group of earlier actions.", "h": "", "p": "", "k": 0, "src": "AMO p.50 / GEM p.44"}, {"lv": 0, "s": "______, I go to bed at 9:00 p.m.", "a": "Finally", "o": ["Finally", "First", "Next", "Then"], "e": "Finally comes at the end of a routine.", "h": "", "p": "", "k": 0, "src": "AMO p.50 / GEM p.44"}, {"lv": 0, "s": "I hear the birds ______ my ears.", "a": "with", "o": ["with", "on", "of", "off"], "e": "We hear with our ears: with + the body part.", "h": "", "p": "", "k": 0, "src": "AMO p.27"}, {"lv": 0, "s": "It is important to learn ______ the five senses.", "a": "about", "o": ["about", "off", "in", "at"], "e": "The expression is learn about something.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "You cannot smell the soup ______ free.", "a": "for", "o": ["for", "at", "of", "to"], "e": "The expression is for free, meaning without paying.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "We must pay ______ our food in a restaurant.", "a": "for", "o": ["for", "of", "at", "on"], "e": "The expression is pay for something.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "The teacher was impressed ______ Goha's clever answer.", "a": "by", "o": ["by", "at", "of", "on"], "e": "The expression is impressed by something.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "It is not nice to laugh ______ your friends.", "a": "at", "o": ["at", "on", "of", "for"], "e": "The expression is laugh at someone.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah goes to bed ______ 9:00 p.m.", "a": "at", "o": ["at", "in", "on", "for"], "e": "We use at with clock times: at 9:00 p.m.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah wakes up early ______ the morning.", "a": "in", "o": ["in", "at", "on", "for"], "e": "We use in the morning, in the afternoon and in the evening.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Sarah sleeps ______ night.", "a": "at", "o": ["at", "in", "on", "for"], "e": "The expression is at night.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "______ breakfast, Sarah eats healthy food.", "a": "For", "o": ["For", "At", "On", "Of"], "e": "We say for breakfast, for lunch and for dinner.", "h": "", "p": "", "k": 0, "src": "GEM p.31"}, {"lv": 0, "s": "She drinks plenty of water ______ classes.", "a": "between", "o": ["between", "during", "at", "for"], "e": "Between classes means in the time after one class and before the next.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "She plays sports ______ break time.", "a": "during", "o": ["during", "between", "at", "of"], "e": "During means inside that period of time.", "h": "", "p": "", "k": 0, "src": "AMO p.31"}, {"lv": 0, "s": "______ school, I have lunch with my family.", "a": "After", "o": ["After", "During", "Between", "At"], "e": "After school means when the school day ends.", "h": "", "p": "", "k": 0, "src": "BBB p.36"}, {"lv": 0, "s": "Good food tastes better when it is shared ______ others.", "a": "with", "o": ["with", "at", "of", "for"], "e": "The expression is share something with others.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "Goha was walking ______ the market.", "a": "through", "o": ["through", "at", "of", "on"], "e": "The expression is walk through a place.", "h": "", "p": "", "k": 0, "src": "AMO p.41 / GEM p.39"}, {"lv": 0, "s": "He took out a few coins ______ his pocket.", "a": "from", "o": ["from", "at", "on", "for"], "e": "The expression is take something out from a place.", "h": "", "p": "", "k": 0, "src": "GEM p.39"}, {"lv": 0, "s": "Look ______ the dark smoke. There is a fire.", "a": "at", "o": ["at", "on", "of", "for"], "e": "We look at something.", "h": "", "p": "", "k": 0, "src": "AMO p.28"}, {"lv": 0, "s": "I ______ hear birds singing.", "a": "can", "o": ["can", "am", "do", "is"], "e": "Can + verb shows what you are able to do.", "h": "", "p": "", "k": 0, "src": "GEM p.27"}, {"lv": 0, "s": "______ talk about our senses.", "a": "Let's", "o": ["Let's", "Let", "Lets", "Let is"], "e": "Let's + verb means let us do it together.", "h": "", "p": "", "k": 0, "src": "AMO p.25 / BBB p.16 / GEM p.26"}, {"lv": 0, "s": "I want ______ a sandwich because I am hungry.", "a": "to have", "o": ["to have", "have", "having", "has"], "e": "After want we use to + verb.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "It is important ______ plenty of water.", "a": "to drink", "o": ["to drink", "drink", "drinking", "drinks"], "e": "After it is important we use to + verb.", "h": "", "p": "", "k": 0, "src": ""}, {"lv": 0, "s": "Senses ______ us understand the world around us.", "a": "help", "o": ["help", "helps", "helping", "helped"], "e": "Senses is plural, so help without -s.", "h": "", "p": "", "k": 0, "src": ""}]
+};
+var PER = 50;              /* عدد أسئلة كل محاولة */
+var TOTAL = 50;
+var EXAM_SEC = 2400;       /* مدة محاكاة الامتحان: 40 دقيقة */
+var D = [];
+function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function buildSet(section) {
+  var bank = BANK[section] || BANK.vocab;
+  return shuf(bank).slice(0, PER);
+}
+
+/* ================= المتغيرات والعناصر ================= */
+var S = null, timerIv = null;
+var app = document.getElementById("app"), dock = document.getElementById("dock");
+
+function escHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function fmtTime(sec) {
+  sec = Math.max(0, sec | 0);
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+/* إشعار سريع بدون alert */
+var toastTmr = null;
+function showToast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTmr);
+  toastTmr = setTimeout(function() { el.classList.remove("show"); }, 2600);
+}
+
+/* ============ الأيقونات العائمة ============ */
+(function floaters() {
+  var box = document.getElementById("floaters");
+  var icons = ["i-quote", "i-chat", "i-star", "i-cap", "i-book", "i-spark", "i-globe"];
+  var cols = ["#7C6CFF", "#00D4FF", "#FF5C8A", "#FFC94D", "#2EE6A8"];
+  for (var k = 0; k < 12; k++) {
+    var s = document.createElement("span");
+    s.className = "fl";
+    var sz = 18 + Math.random() * 28;
+    s.style.insetInlineStart = (Math.random() * 94) + "vw";
+    s.style.setProperty("--fo", (0.07 + Math.random() * 0.09).toFixed(2));
+    s.style.animationDuration = (15 + Math.random() * 18) + "s";
+    s.style.animationDelay = (-Math.random() * 24) + "s";
+    s.innerHTML = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" style="color:' + cols[k % cols.length] + '">' + ICONS[icons[k % icons.length]] + '</svg>';
+    box.appendChild(s);
+  }
+})();
+
+/* ============ إدارة الوضع الليلي والنهاري ============ */
+var thmBtn = document.getElementById("thmBtn"), sndBtn = document.getElementById("sndBtn");
+
+function applyTheme(t) {
+  var mode = (t === "light") ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", mode);
+  document.documentElement.style.colorScheme = mode;
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", mode === "dark" ? "#070B14" : "#EEF2FC");
+  try { localStorage.setItem("qx.theme", mode); } catch (e) {}
+  thmBtn.innerHTML = ic(mode === "dark" ? "i-sun" : "i-moon", 20);
+  thmBtn.title = mode === "dark" ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي";
+}
+
+/* الوضع الليلي افتراضي عند التحميل إلا إذا اختار المستخدم الوضع النهاري سابقاً */
+(function initTheme() {
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("qx.theme"); } catch (e) {}
+  applyTheme(savedTheme || "dark");
+})();
+
+thmBtn.onclick = function() {
+  var current = document.documentElement.getAttribute("data-theme");
+  var next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+  showToast(next === "dark" ? "تم تفعيل الوضع الليلي 🌙" : "تم تفعيل الوضع النهاري ☀️");
+};
+
+/* ============ المؤثرات الصوتية ============ */
+var AC = null, SOUND = true;
+try { SOUND = localStorage.getItem("qx.snd") !== "0"; } catch (e) {}
+function drawSnd() { sndBtn.innerHTML = ic(SOUND ? "i-vol" : "i-mute", 20); }
+drawSnd();
+sndBtn.onclick = function() {
+  SOUND = !SOUND;
+  try { localStorage.setItem("qx.snd", SOUND ? "1" : "0"); } catch (e) {}
+  drawSnd();
+  if (SOUND) tone(660, 0.08, "sine", 0.15);
+};
+function tone(f, d, type, g) {
+  if (!SOUND) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var o = AC.createOscillator(), v = AC.createGain();
+    o.type = type || "sine";
+    o.frequency.value = f;
+    v.gain.setValueAtTime(g || 0.18, AC.currentTime);
+    v.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + d);
+    o.connect(v); v.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + d);
+  } catch (e) {}
+}
+var sfxOK = function() { tone(523, 0.12, "sine", 0.2); setTimeout(function() { tone(784, 0.18, "sine", 0.2); }, 110); };
+var sfxNO = function() { tone(180, 0.24, "sawtooth", 0.12); };
+var sfxWin = function() { [523, 659, 784, 1046].forEach(function(f, i) { setTimeout(function() { tone(f, 0.22, "sine", 0.22); }, i * 140); }); };
+
+/* ============ النطق الصوتي للجمل الإنجليزية ============ */
+function speakEn(txt) {
+  if (!("speechSynthesis" in window)) {
+    showToast("المتصفح لا يدعم النطق الصوتي.");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    showToast("تعذر تشغيل الصوت.");
+  }
+}
+
+/* ============ الكونفيتي ============ */
+var cvs = document.getElementById("fx"), cx = cvs.getContext("2d"), parts = [], raf = null;
+function sizeFx() { cvs.width = innerWidth; cvs.height = innerHeight; }
+sizeFx(); addEventListener("resize", sizeFx);
+function burst(n, x, y) {
+  var cols = ["#7C6CFF", "#00D4FF", "#FF5C8A", "#FFC94D", "#2EE6A8", "#fff"];
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
+    parts.push({
+      x: x !== undefined ? x : innerWidth / 2,
+      y: y !== undefined ? y : innerHeight * 0.35,
+      vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4,
+      g: 0.25 + Math.random() * 0.15, s: 4 + Math.random() * 6,
+      c: cols[i % cols.length], r: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.3, l: 90 + Math.random() * 40
+    });
+  }
+  if (!raf) loop();
+}
+function loop() {
+  cx.clearRect(0, 0, cvs.width, cvs.height);
+  parts = parts.filter(function(p) { return p.l > 0; });
+  if (!parts.length) { raf = null; return; }
+  parts.forEach(function(p) {
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.99; p.r += p.vr; p.l--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+    cx.globalAlpha = Math.min(1, p.l / 40); cx.fillStyle = p.c;
+    cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); cx.restore();
+  });
+  raf = requestAnimationFrame(loop);
+}
+
+/* ============ إدارة المؤقت ============ */
+function stopTimer() { if (timerIv) { clearInterval(timerIv); timerIv = null; } }
+function startTimer() {
+  stopTimer();
+  timerIv = setInterval(function() {
+    if (!S || !S.started || S.fin) return;
+    if (S.timed) {
+      S.timeLeft--;
+      var el = document.getElementById("timerVal");
+      if (el) {
+        el.textContent = fmtTime(S.timeLeft);
+        if (S.timeLeft <= 60) el.parentElement.classList.add("warn");
+      }
+      if (S.timeLeft <= 0) {
+        showToast("انتهى وقت الامتحان! تم تسليم الإجابات تلقائيًا.");
+        result();
+      }
+    } else {
+      S.elapsed++;
+      var el2 = document.getElementById("timerVal");
+      if (el2) el2.textContent = fmtTime(S.elapsed);
+    }
+  }, 1000);
+}
+
+/* ===== التحقق من الاسم الثلاثي ===== */
+function cleanName(n) { return String(n || "").replace(/\s+/g, " ").trim(); }
+function isFullName(n) {
+  var parts = cleanName(n).split(" ");
+  if (parts.length < 3) return false;
+  return parts.every(function(w) { return /^[\u0621-\u064A\u0671a-zA-Z'’\-]{2,}$/.test(w); });
+}
+function nameGateMsg(msg) {
+  var err = document.getElementById("nameErr");
+  if (err) { err.style.display = "block"; err.textContent = msg; }
+  showToast(msg);
+}
+
+/* يتحقق من الاسم محليًا، ثم من الخادم (منع الحل مرتين بنفس الاسم). cb يُنفَّذ لو الاسم مسموح. */
+function requireName(cb) {
+  var inp = document.getElementById("stName");
+  var v = cleanName(inp ? inp.value : S.name);
+  if (!isFullName(v)) {
+    var err = document.getElementById("nameErr");
+    if (err) err.style.display = "block";
+    if (inp) { inp.classList.add("bad"); inp.focus(); }
+    showToast("اكتب اسمك الثلاثي كاملًا للدخول");
+    return;
+  }
+  S.name = v;
+  try { localStorage.setItem("qx.name", v); } catch (e) {}
+  function dupCheck(res) {
+    if (res && res.error === "duplicate") {
+      nameGateMsg("الاسم ده سجّل محاولة قبل كده في القسم ده، وممنوع الحل مرتين بنفس الاسم في نفس القسم. لو ده مش إنت، اكتب اسمك بشكل أوضح أو كلّم المعلم.");
+      return;
+    }
+    cb();
+  }
+  var r = hostedRunner();
+  if (r) {
+    showToast("جارٍ التحقق من الاسم...");
+    r.withSuccessHandler(dupCheck).withFailureHandler(function() { cb(); }).checkName(v, S.sec);
+    return;
+  }
+  if (!SHEETS_URL) { cb(); return; }
+  showToast("جارٍ التحقق من الاسم...");
+  /* JSONP: الطلب عبر وسم script حتى نقرأ الرد من نطاق جوجل */
+  var cbName = "qxcb" + Math.floor(Math.random() * 1e9);
+  var sc = document.createElement("script"), done = false;
+  function cleanup() {
+    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+    if (sc.parentNode) sc.parentNode.removeChild(sc);
+  }
+  window[cbName] = function(res) { done = true; cleanup(); dupCheck(res); };
+  sc.onerror = function() { if (!done) { done = true; cleanup(); cb(); } };
+  sc.src = SHEETS_URL + (SHEETS_URL.indexOf("?") > -1 ? "&" : "?") + "api=checkName&section=" + encodeURIComponent(S.sec) +
+           "&name=" + encodeURIComponent(v) + "&callback=" + cbName + "&t=" + Date.now();
+  document.body.appendChild(sc);
+  setTimeout(function() { if (!done) { done = true; cleanup(); cb(); } }, 9000);
+}
+/* ================= منطق التهيئة وشاشة البداية ================= */
+function sh(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+    a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function saveProgress() {
+  if (!S || !S.started || S.fin || S.retryMode) return;
+  try {
+    localStorage.setItem("qx.session", JSON.stringify({
+      name: S.name, sec: S.sec, timed: S.timed, timeLeft: S.timeLeft, elapsed: S.elapsed,
+      i: S.i, sc: S.sc, streak: S.streak, best: S.best, r: S.r, p: S.p, flags: S.flags, qs: S.qs
+    }));
+  } catch (e) {}
+}
+function clearProgress() { try { localStorage.removeItem("qx.session"); } catch (e) {} }
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem("qx.session");
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    return (obj && Array.isArray(obj.qs) && obj.qs.length > 0) ? obj : null;
+  } catch (e) { return null; }
+}
+
+function init(autoStart, customQs, section) {
+  stopTimer();
+  var savedName = "";
+  try { savedName = localStorage.getItem("qx.name") || ""; } catch (e) {}
+  var sec = (customQs && customQs.section) ? customQs.section : (section || "vocab");
+  if (!SECTIONS[sec]) sec = "vocab";
+  var list = (customQs && customQs.list) ? customQs.list : (D = buildSet(sec)).map(function(d, idx) {
+    return { idx: idx, lv: d.lv, s: d.s, a: d.a, k: d.k, p: d.p, o: d.k ? d.o.slice() : sh(d.o.slice()), e: d.e, h: d.h };
+  });
+  LV = [SECTIONS[sec].short];
+  SIZES = [list.length];
+  STARTS = [0];
+  S = {
+    started: !!autoStart,
+    aid: "A" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    retryMode: !!(customQs && customQs.list),
+    sec: sec,
+    name: savedName,
+    timed: false,
+    timeLeft: EXAM_SEC,
+    elapsed: 0,
+    i: 0, sc: 0, streak: 0, best: 0,
+    r: [], p: [], flags: [],
+    hint: false, menu: false, fin: false,
+    revFilter: "all",
+    open: [true],
+    celebrated: false,
+    qs: list
+  };
+  if (autoStart) { startTimer(); draw(); }
+  else { welcome(); }
+}
+
+function welcome() {
+  var savedSess = loadProgress();
+  var answeredSaved = savedSess ? savedSess.p.filter(function(x) { return x !== undefined; }).length : 0;
+
+  var h = '<div class="topbar"><button type="button" class="menu" data-menu="1" aria-label="قائمة الأسئلة">☰</button>'
+    + '<div class="brand"><span class="lg">' + ic("i-chat", 20) + '</span><span>Grade 4 · Unit 1</span></div><span></span></div>';
+  h += '<div class="hero">'
+    + '<div class="hero-icon">' + ic("i-cap", 34) + '</div>'
+    + '<h1>اختبار Unit 1: The Five Senses</h1>'
+    + '<p>الصف الرابع الابتدائي · الترم الأول. اختبار من 50 سؤال اختيار من متعدد، مع نطق صوتي وشرح بسيط بالإنجليزية بعد كل إجابة. اختر القسم: معاني المفردات أو القواعد.</p>'
+    + '<div class="stats-mini">'
+    + '<div class="st-box"><b>' + S.qs.length + '</b><span>سؤالًا في كل محاولة</span></div>'
+    + '<div class="st-box"><b>2</b><span>قسمان</span></div>'
+    + '<div class="st-box"><b>صوت + شرح</b><span>تعلم تفاعلي</span></div>'
+    + '</div>'
+    + '<div class="form-grp"><label for="stName">الاسم الثلاثي * (إجباري — يظهر في التقرير)</label>'
+    + '<input class="inp" id="stName" type="text" autocomplete="name" placeholder="مثال: أحمد محمد علي" value="' + escHtml(S.name) + '" maxlength="60" oninput="this.classList.remove(\'bad\');document.getElementById(\'nameErr\').style.display=\'none\'">'
+    + '<div class="name-err" id="nameErr">⚠️ لازم تكتب اسمك ثلاثي كامل (ثلاث كلمات على الأقل، حروف فقط) علشان تقدر تبدأ الاختبار.</div></div>'
+    + '<div class="form-grp"><label>اختر القسم:</label>'
+    + '<div class="secs">'
+    + '<div class="s-opt' + (S.sec === "vocab" ? ' act' : '') + '" data-sec="vocab"><b>اختبار على معاني المفردات</b><small>Vocabulary meanings · 50 سؤالًا من بنك ' + BANK.vocab.length + '</small></div>'
+    + '<div class="s-opt' + (S.sec === "grammar" ? ' act' : '') + '" data-sec="grammar"><b>اختبار على القواعد</b><small>Grammar · 50 سؤالًا من بنك ' + BANK.grammar.length + '</small></div>'
+    + '</div></div>'
+    + '<div class="form-grp"><label>اختر نظام الاختبار:</label>'
+    + '<div class="modes">'
+    + '<div class="m-opt' + (!S.timed ? ' act' : '') + '" data-mode="open"><strong>تدريب حر</strong><small>بدون حد زمني</small></div>'
+    + '<div class="m-opt' + (S.timed ? ' act' : '') + '" data-mode="timed"><strong>محاكاة امتحان</strong><small>مؤقت 40 دقيقة</small></div>'
+    + '</div></div>'
+    + '<div style="font-size:12px;color:var(--mut);font-weight:600;margin-top:8px;line-height:1.7">المحاولة الرسمية واحدة لكل اسم في كل قسم (محاكاة امتحان). التدريب الحر ما بيتحسبش.</div>'
+    + '<button type="button" class="hintbtn rule" style="width:100%;justify-content:center;padding:10px;margin-top:10px" data-open-rules="1">📘 ملخص الدرس قبل البدء</button>';
+
+  if (savedSess && answeredSaved > 0) {
+    h += '<div class="resume-box"><span>لديك جلسة محفوظة (' + answeredSaved + ' من ' + savedSess.qs.length + ' أسئلة)</span>'
+      + '<button type="button" data-resume="1">استكمال الجلسة</button></div>';
+  }
+  h += '</div>';
+  app.innerHTML = h;
+  dock.innerHTML = '<div class="dock-in"><button type="button" class="btn" data-begin="1">' + ic("i-spark", 18) + ' ابدأ الاختبار الآن</button></div>';
+  side();
+}
+
+/* ================= شاشة عرض الأسئلة ================= */
+function dots() {
+  var h = "";
+  for (var k = 0; k < S.qs.length; k++) {
+    var cls = S.r[k] !== undefined ? (S.r[k] ? "ok" : "no") : (k === S.i ? "on" : "");
+    h += '<button type="button" class="' + cls + '" data-go="' + k + '" aria-label="السؤال ' + (k + 1) + '"></button>';
+  }
+  return '<div class="dots">' + h + '</div>';
+}
+
+function draw() {
+  if (!S.started) return welcome();
+  if (S.fin) return result();
+  var total = S.qs.length;
+  var q = S.qs[S.i], origIdx = q.idx !== undefined ? q.idx : S.i;
+  var lv = q.lv, pk = S.p[S.i], done = pk !== undefined, L = "ABCD";
+  var answeredCount = S.p.filter(function(x) { return x !== undefined; }).length;
+
+  var h = '<div class="topbar"><button type="button" class="menu" data-menu="1" aria-label="قائمة الأسئلة">☰</button>'
+    + '<div class="brand"><span class="lg">' + ic("i-chat", 20) + '</span><span>' + (S.retryMode ? "تدريب على الأخطاء" : "Grade 4 · Unit 1") + '</span></div><span></span></div>';
+
+  h += '<div class="badges">'
+    + '<span class="chip">' + LV[lv] + '</span>'
+    + '<span class="chip timer' + ((S.timed && S.timeLeft <= 60) ? ' warn' : '') + '">' + ic("i-clock", 14) + ' <span id="timerVal">' + fmtTime(S.timed ? S.timeLeft : S.elapsed) + '</span></span>'
+    + (S.streak >= 2 ? '<span class="chip streak">' + ic("i-spark", 14) + ' سلسلة ×' + S.streak + '</span>' : '<span class="chip">النقاط: ' + S.sc + '/' + total + '</span>')
+    + '</div>';
+
+  h += '<div class="ptrack"><div class="pfill" style="width:' + (answeredCount / total * 100) + '%"></div></div>' + dots();
+  h += '<div class="meta"><span>سؤال <strong>' + (S.i + 1) + '</strong> من ' + total + '</span><span>تمت الإجابة: ' + answeredCount + '/' + total + '</span></div>';
+
+  h += '<div class="qcard"><div class="qhead"><small>' + ic("i-spark", 15) + ' اختر الإجابة الصحيحة</small>'
+    + '<button type="button" class="flag-btn' + (S.flags[S.i] ? ' on' : '') + '" data-flag="1">' + ic("i-flag", 13) + ' ' + (S.flags[S.i] ? 'مميّز للمراجعة' : 'علّم للمراجعة') + '</button></div>'
+    + (q.p ? '<div class="passage" dir="ltr">' + q.p + '</div>' : '')
+    + '<div class="en-wrap"><div class="en">' + q.s + '</div>'
+    + '<button type="button" class="spk-btn" data-say="' + escHtml((q.p ? q.p + ' ' : '') + q.s) + '" aria-label="استماع للجملة" title="نطق الجملة">' + ic("i-ear", 18) + '</button></div>';
+
+  h += '<div class="q-tools">';
+  if (!done) {
+    h += '<button type="button" class="hintbtn" data-h="1">' + (S.hint ? "إخفاء التلميح" : ic("i-star", 14) + ' تلميح ذكي') + '</button>';
+  }
+  h += '<button type="button" class="hintbtn rule" data-open-rules="1">📘 ملخص الدرس</button></div>';
+  if (!done && S.hint) h += '<div class="hint" dir="ltr" style="text-align:left">' + q.h + '</div>';
+  h += '</div><div class="opts">';
+
+  q.o.forEach(function(t, k) {
+    var c = "";
+    if (done) {
+      if (t === q.a) c = " ok";
+      else if (k === pk) c = " no";
+    }
+    h += '<button type="button" class="opt' + c + '" data-k="' + k + '"' + (done ? " disabled" : "") + '><b>' + L[k] + '</b><span>' + t + '</span></button>';
+  });
+  h += '</div>';
+
+  if (done) {
+    var ok = q.o[pk] === q.a;
+    h += '<div class="fb ' + (ok ? "ok" : "no") + '"><strong>' + (ok ? ic("i-star", 18) + " إجابة صحيحة — أحسنت!" : ic("i-mute", 18) + " إجابة غير صحيحة") + '</strong><p dir="ltr" style="text-align:left">' + q.e + '</p><p dir="ltr" style="text-align:left;margin-top:6px"><b>الإجابة الصحيحة / Correct answer:</b> ' + escHtml(q.a) + '</p></div>';
+  }
+  app.innerHTML = h;
+
+  var prevBtn = '<button type="button" class="btn ghost" data-prev="1"' + (S.i === 0 ? " disabled" : "") + ' aria-label="السؤال السابق">السابق</button>';
+  var nextBtn = done
+    ? '<button type="button" class="btn" data-n="1">' + (nx() < 0 ? ic("i-cap", 18) + ' عرض النتيجة النهائية' : ic("i-spark", 16) + ' السؤال التالي') + '</button>'
+    : '<button type="button" class="btn ghost" style="flex:1" data-skip="1">تخطي السؤال مؤقتًا</button>';
+  dock.innerHTML = '<div class="dock-in">' + prevBtn + nextBtn + '</div>';
+  side();
+  saveProgress();
+}
+
+/* ================= شاشة النتيجة التحليلية الشاملة ================= */
+function result() {
+  S.fin = true;
+  stopTimer();
+  clearProgress();
+
+  var total = S.qs.length;
+  var correctCount = S.sc;
+  var wrongCount = 0, skippedCount = 0;
+  for (var idx = 0; idx < total; idx++) {
+    if (S.p[idx] === undefined) skippedCount++;
+    else if (!S.r[idx]) wrongCount++;
+  }
+
+  var p = Math.round(correctCount / total * 100);
+  var C = 2 * Math.PI * 80;
+  var timeSpent = S.timed ? (EXAM_SEC - S.timeLeft) : S.elapsed;
+
+  var tier = p >= 90 ? { label: "ممتاز · إتقان استثنائي", col: "var(--ok)", msg: "أداء رائع! أنت متمكن من محتوى الوحدة." }
+           : p >= 75 ? { label: "جيد جدًا · مستوى متقدم", col: "var(--ac2)", msg: "نتيجة مميزة جدًا، خطوة بسيطة تفصلك عن العلامة الكاملة!" }
+           : p >= 50 ? { label: "جيد · يحتاج مراجعة بسيطة", col: "var(--gold)", msg: "بداية جيدة! راجع ملخص الدرس وحاول مرة أخرى." }
+           : { label: "يحتاج تدريب إضافي", col: "var(--no)", msg: "لا تقلق، راجع ملخص الدرس وأعد المحاولة وستتحسن سريعًا." };
+
+  var studentTitle = S.name ? ("أحسنت يا " + escHtml(S.name) + "!") : "تقرير الأداء النهائي";
+
+  var h = '<div class="res"><div class="topbar"><button type="button" class="menu" data-menu="1" aria-label="قائمة الأسئلة">☰</button>'
+    + '<div class="brand"><span class="lg">' + ic("i-cap", 20) + '</span><span>النتيجة النهائية</span></div><span></span></div>';
+
+  h += '<div class="grade-badge" style="color:' + tier.col + ';border-color:' + tier.col + '">' + ic("i-star", 15) + ' ' + tier.label + '</div>';
+
+  h += '<div class="ring"><svg class="ring-svg" width="184" height="184" viewBox="0 0 184 184">'
+    + '<defs><linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient></defs>'
+    + '<circle cx="92" cy="92" r="80" fill="none" stroke="var(--sf2)" stroke-width="14"/>'
+    + '<circle class="rc" cx="92" cy="92" r="80" fill="none" stroke="url(#gradRing)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>'
+    + '<div><span class="num" id="num">0</span><small>من ' + total + ' · ' + p + '%</small></div></div>';
+
+  h += '<h2>' + studentTitle + '</h2><p>' + tier.msg + '</p>';
+
+  h += '<div class="kpis">'
+    + '<div class="kpi k-ok"><strong>' + correctCount + '</strong><span>إجابات صحيحة</span></div>'
+    + '<div class="kpi k-no"><strong>' + wrongCount + '</strong><span>إجابات خاطئة</span></div>'
+    + '<div class="kpi k-sk"><strong>' + skippedCount + '</strong><span>غير مجابة</span></div>'
+    + '</div>';
+
+  if (!S.retryMode) {
+    h += '<div class="lv"><h4>مؤشر الأداء حسب القسم (الوقت: ' + fmtTime(timeSpent) + ' · أطول سلسلة: ×' + S.best + ')</h4>';
+    for (var l = 0; l < LV.length; l++) {
+      var c = 0;
+      for (var k = STARTS[l]; k < STARTS[l] + SIZES[l]; k++) if (S.r[k]) c++;
+      h += '<div class="lv-row"><em>' + LV[l] + '</em><span class="tr"><i data-w="' + Math.round(c * 100 / SIZES[l]) + '"></i></span><span>' + c + '/' + SIZES[l] + '</span></div>';
+    }
+    h += '</div>';
+  }
+
+  var practiceRun = S.retryMode || !S.timed;
+  h += practiceRun
+    ? '<div id="sendStatus" class="send-st prac">🎯 دي محاولة تدريب، مش محسوبة في المحاولة الرسمية.</div>'
+    : '<div id="sendStatus" class="send-st"></div>';
+  h += '<div class="share-grid">'
+    + '<button type="button" class="btn wa" data-wa="1">' + ic("i-wa", 20) + ' إرسال النتيجة للمعلم</button>'
+    + '<button type="button" class="btn ghost" style="width:100%" data-cert="1">' + ic("i-award", 19) + ' تحميل شهادة الإنجاز</button>'
+    + '</div>';
+
+  if ((wrongCount + skippedCount) > 0) {
+    h += '<button type="button" class="btn retry-wrong-btn" data-retry-wrong="1">' + ic("i-spark", 18) + ' تدرب الآن على الأخطاء فقط (' + (wrongCount + skippedCount) + ')</button>';
+  }
+
+  h += '<div class="rev-head"><h3>' + ic("i-book", 18) + ' مراجعة الإجابات</h3>'
+    + '<div class="tabs">'
+    + '<button type="button" class="tab' + (S.revFilter === "all" ? " act" : "") + '" data-rf="all">الكل (' + total + ')</button>'
+    + '<button type="button" class="tab' + (S.revFilter === "wrong" ? " act" : "") + '" data-rf="wrong">الأخطاء والمُتخطى (' + (wrongCount + skippedCount) + ')</button>'
+    + '<button type="button" class="tab' + (S.revFilter === "ok" ? " act" : "") + '" data-rf="ok">الصحيحة (' + correctCount + ')</button>'
+    + '</div></div><div class="mis" id="revList">' + buildReviewHtml() + '</div></div>';
+
+  app.innerHTML = h;
+  dock.innerHTML = '<div class="dock-in"><button type="button" class="btn" data-restart="1">' + ic("i-redo", 18) + ' إعادة الاختبار الكامل</button></div>';
+  side();
+  window.scrollTo(0, 0);
+  sendToSheets();
+
+  setTimeout(function() { var rc = document.querySelector(".rc"); if (rc) rc.style.strokeDashoffset = C * (1 - p / 100); }, 80);
+  setTimeout(function() { document.querySelectorAll(".lv i").forEach(function(el) { el.style.width = el.dataset.w + "%"; }); }, 400);
+  (function count() {
+    var el = document.getElementById("num"), t0 = performance.now();
+    function step(t) {
+      if (!el) return;
+      var pr = Math.min(1, (t - t0) / 1100);
+      el.textContent = Math.round(correctCount * (1 - Math.pow(1 - pr, 3)));
+      if (pr < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+
+  if (p >= 60 && !S.celebrated) {
+    S.celebrated = true;
+    sfxWin();
+    var iv = setInterval(function() { burst(65); }, 450);
+    setTimeout(function() { clearInterval(iv); }, 2200);
+  }
+}
+
+function buildReviewHtml() {
+  var out = "";
+  S.qs.forEach(function(q, k) {
+    var origIdx = q.idx !== undefined ? q.idx : k;
+    var isUnanswered = S.p[k] === undefined;
+    var isCorrect = !isUnanswered && S.r[k];
+    if (S.revFilter === "wrong" && isCorrect) return;
+    if (S.revFilter === "ok" && !isCorrect) return;
+
+    var stClass = isUnanswered ? "st-sk" : (isCorrect ? "st-ok" : "st-no");
+    var stLabel = isUnanswered ? "⚠️ غير مجاب" : (isCorrect ? "✅ إجابة صحيحة" : "❌ إجابة خاطئة");
+    var stColor = isUnanswered ? "var(--gold)" : (isCorrect ? "var(--ok)" : "var(--no)");
+
+    out += '<div class="m ' + stClass + '">'
+      + '<div class="m-top"><span>سؤال ' + (origIdx + 1) + ' · ' + LV[q.lv] + '</span><span style="color:' + stColor + '">' + stLabel + '</span></div>'
+      + '<div class="en-wrap"><div class="en">' + q.s + '</div>'
+      + '<button type="button" class="spk-btn" data-say="' + escHtml(q.s) + '" aria-label="استماع">' + ic("i-ear", 16) + '</button></div>'
+      + '<div class="ans-box">';
+    if (!isUnanswered && !isCorrect) {
+      out += '<div class="u-no">Your answer: ' + q.o[S.p[k]] + '</div>';
+    } else if (isUnanswered) {
+      out += '<div class="u-sk">لم يتم اختيار إجابة</div>';
+    }
+    out += '<div class="g">Correct: ' + q.a + '</div></div>'
+      + '<p>' + q.e + '</p></div>';
+  });
+  return out || '<p style="text-align:center;color:var(--mut);padding:16px">لا توجد أسئلة ضمن هذا التصنيف.</p>';
+}
+
+/* ================= إرسال النتيجة إلى Google Sheets ================= */
+function buildPayload() {
+  var total = S.qs.length, wrong = 0, skipped = 0, lv = [0, 0, 0], missed = [];
+  for (var i = 0; i < total; i++) {
+    if (S.p[i] === undefined) { skipped++; missed.push(S.qs[i].s); }
+    else if (!S.r[i]) { wrong++; missed.push(S.qs[i].s); }
+    else lv[S.qs[i].lv]++;
+  }
+  return {
+    id: S.aid,
+    ts: new Date().toISOString(),
+    name: S.name,
+    score: S.sc,
+    total: total,
+    percent: Math.round(S.sc / total * 100),
+    wrong: wrong,
+    skipped: skipped,
+    seconds: S.timed ? (EXAM_SEC - S.timeLeft) : S.elapsed,
+    best: S.best,
+    section: S.sec,
+    mode: S.retryMode ? "retry" : (S.timed ? "exam" : "free"),
+    lv1: lv[0], lv2: lv[1], lv3: lv[2],
+    missed: missed.join(" | ")
+  };
+}
+
+function hostedRunner() {
+  return (typeof google !== "undefined" && google.script && google.script.run) ? google.script.run : null;
+}
+
+function sendStatusError(msg, withRetry) {
+  var el = document.getElementById("sendStatus");
+  if (!el) return;
+  el.className = "send-st err";
+  el.textContent = msg;
+  if (withRetry) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("data-resend", "1");
+    b.textContent = "إعادة المحاولة";
+    el.appendChild(document.createTextNode(" "));
+    el.appendChild(b);
+  }
+}
+
+function sendToSheets() {
+  var st = document.getElementById("sendStatus");
+  if (!st) return;
+  st.className = "send-st";
+  st.textContent = "⏳ جارٍ إرسال النتيجة للمعلم...";
+  var payload = buildPayload();
+
+  function ok(res) {
+    if (res && res.ok) {
+      var el = document.getElementById("sendStatus");
+      if (el) { el.className = "send-st ok"; el.textContent = (S.retryMode || !S.timed) ? "✅ اتسجّلت كمحاولة تدريب للمعلم، مش محسوبة في المحاولة الرسمية." : "✅ تم إرسال نتيجتك إلى المعلم"; }
+    } else if (res && res.error === "duplicate") {
+      sendStatusError("⚠️ الاسم ده مسجّل بمحاولة سابقة، فالمحاولة دي ما اتحفظتش.", false);
+    } else if (res && res.error === "invalid") {
+      sendStatusError("⚠️ الاسم لازم يكون ثلاثي (٣ كلمات على الأقل) — المحاولة ما اتحفظتش.", false);
+    } else {
+      sendStatusError("⚠️ تعذر إرسال النتيجة.", true);
+    }
+  }
+  function fail() { sendStatusError("⚠️ تعذر إرسال النتيجة (تأكد من الإنترنت).", true); }
+
+  var r = hostedRunner();
+  if (r) { r.withSuccessHandler(ok).withFailureHandler(fail).submitResult(payload); return; }
+  if (!SHEETS_URL) { sendStatusError("⚠️ الإرسال غير مضبوط.", false); return; }
+
+  function confirmByRow(tries) {
+    var u = SHEETS_URL + (SHEETS_URL.indexOf("?") > -1 ? "&" : "?") +
+            "api=rowExists&id=" + encodeURIComponent(payload.id) + "&t=" + Date.now();
+    fetch(u).then(function(resp) { return resp.json(); }).then(function(j) {
+      if (j && j.exists) { ok({ ok: true }); }
+      else if (tries < 3) { setTimeout(function() { confirmByRow(tries + 1); }, 1500); }
+      else { fail(); }
+    }).catch(function() {
+      if (tries < 3) { setTimeout(function() { confirmByRow(tries + 1); }, 1500); }
+      else { fail(); }
+    });
+  }
+
+  fetch(SHEETS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(function(resp) { return resp.json(); })
+    .then(ok)
+    .catch(function() { confirmByRow(1); });
+}
+/* ================= توليد وتحميل شهادة الإنجاز كصورة PNG ================= */
+function downloadCertificate() {
+  var total = S.qs.length;
+  var p = Math.round(S.sc / total * 100);
+  var c = document.createElement("canvas");
+  c.width = 1000; c.height = 640;
+  var g = c.getContext("2d");
+
+  var bg = g.createLinearGradient(0, 0, 1000, 640);
+  bg.addColorStop(0, "#0B1120");
+  bg.addColorStop(1, "#18223F");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 1000, 640);
+
+  g.strokeStyle = "#7C6CFF";
+  g.lineWidth = 8;
+  g.strokeRect(28, 28, 944, 584);
+  g.strokeStyle = "rgba(0,212,255,0.45)";
+  g.lineWidth = 2;
+  g.strokeRect(42, 42, 916, 556);
+
+  g.textAlign = "center";
+  g.fillStyle = "#00D4FF";
+  g.font = "bold 24px Cairo, sans-serif";
+  g.fillText("CERTIFICATE OF ACHIEVEMENT · شهادة اجتياز", 500, 115);
+
+  g.fillStyle = "#F2F5FF";
+  g.font = "900 42px Cairo, sans-serif";
+  g.fillText("Grade 4 · Unit 1 · The Five Senses · " + SECTIONS[S.sec].en, 500, 180);
+
+  g.fillStyle = "#94A0C4";
+  g.font = "600 24px Cairo, sans-serif";
+  g.fillText("تُمنح هذه الشهادة بكل فخر إلى:", 500, 245);
+
+  g.fillStyle = "#FFC94D";
+  g.font = "900 46px Cairo, sans-serif";
+  g.fillText(S.name || "طالب متميز", 500, 315);
+
+  g.fillStyle = "#F2F5FF";
+  g.font = "700 28px Cairo, sans-serif";
+  g.fillText("الدرجة المحققة: " + S.sc + " من " + total + "  (" + p + "%)", 500, 395);
+
+  var rating = p >= 90 ? "تقدير: امتياز مع مرتبة الشرف" : p >= 75 ? "تقدير: جيد جدًا" : p >= 50 ? "تقدير: مقبول" : "تقدير: محاولة تدريبية";
+  g.fillStyle = "#2EE6A8";
+  g.font = "800 26px Cairo, sans-serif";
+  g.fillText(rating, 500, 455);
+
+  g.fillStyle = "#8B93B8";
+  g.font = "600 20px Cairo, sans-serif";
+  g.fillText("التاريخ: " + new Date().toLocaleDateString("ar-EG"), 500, 540);
+
+  var link = document.createElement("a");
+  link.download = "Grade5-Unit2-Certificate.png";
+  link.href = c.toDataURL("image/png");
+  link.click();
+  showToast("تم تحميل شهادة الإنجاز بنجاح!");
+}
+
+/* ================= إعداد تقرير الواتساب ================= */
+function buildReportText() {
+  var total = S.qs.length;
+  var wrongCount = 0, skippedCount = 0;
+  for (var idx = 0; idx < total; idx++) {
+    if (S.p[idx] === undefined) skippedCount++;
+    else if (!S.r[idx]) wrongCount++;
+  }
+  var p = Math.round(S.sc / total * 100);
+  var timeSpent = S.timed ? (EXAM_SEC - S.timeLeft) : S.elapsed;
+  var lines = [
+    "📊 *نتيجة اختبار Grade 4 Unit 1 — " + SECTIONS[S.sec].ar + "*" + (S.retryMode ? " (تدريب الأخطاء)" : ""),
+    S.name ? ("👤 *الطالب:* " + S.name) : "",
+    "🎯 *الدرجة:* " + S.sc + " من " + total + " (" + p + "%)",
+    "✅ *الإجابات الصحيحة:* " + S.sc,
+    "❌ *الإجابات الخاطئة:* " + wrongCount,
+    "⚠️ *الأسئلة غير المجابة:* " + skippedCount,
+    "⏱️ *الزمن المستغرق:* " + fmtTime(timeSpent),
+    "🔥 *أفضل سلسلة صحيحة:* ×" + S.best
+  ].filter(Boolean);
+  return lines.join("\n");
+}
+
+function sendWhatsApp() {
+  var url = "https://wa.me/?text=" + encodeURIComponent(buildReportText());
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+/* ================= التنقل والقائمة الجانبية ================= */
+function nx() {
+  for (var s = 1; s <= S.qs.length; s++) {
+    var k = (S.i + s) % S.qs.length;
+    if (S.p[k] === undefined) return k;
+  }
+  return -1;
+}
+
+function side() {
+  var total = S.qs.length;
+  var answered = S.p.filter(function(x) { return x !== undefined; }).length;
+  var h = '<div class="sh">'
+    + '<strong>خريطة الأسئلة</strong>'
+    + '<div style="display:flex;align-items:center;gap:8px">'
+    + '<span>' + answered + ' / ' + total + '</span>'
+    + '<button type="button" class="side-close" data-close-menu="1" aria-label="إغلاق القائمة">✕</button>'
+    + '</div></div>';
+  if (S.retryMode) {
+    h += '<div class="grp open"><div class="grp-b">';
+    S.qs.forEach(function(q, k) {
+      var st = S.r[k] === undefined ? '' : (S.r[k] ? ' ok' : ' no');
+      h += '<button type="button" class="it' + st + (k === S.i && !S.fin ? ' cur' : '') + '" data-go="' + k + '"><span class="n">' + (k + 1) + '</span><span class="txt">' + q.s + '</span></button>';
+    });
+    h += '</div></div>';
+  } else {
+    for (var l = 0; l < LV.length; l++) {
+      h += '<div class="grp' + (S.open[l] ? ' open' : '') + '"><button type="button" class="grp-h" data-g="' + l + '"><span>' + LV[l] + '</span><span class="cv">⌄</span></button><div class="grp-b">';
+      for (var k = STARTS[l]; k < STARTS[l] + SIZES[l]; k++) {
+        var st2 = S.r[k] === undefined ? '' : (S.r[k] ? ' ok' : ' no');
+        var flg = S.flags[k] ? ' ⚑' : '';
+        h += '<button type="button" class="it' + st2 + (k === S.i && S.started && !S.fin ? ' cur' : '') + '" data-go="' + k + '"><span class="n">' + (k + 1) + '</span><span class="txt">' + S.qs[k].s + flg + '</span></button>';
+      }
+      h += '</div></div>';
+    }
+  }
+  if (S.started && !S.fin) {
+    h += '<button type="button" class="btn" style="width:100%;margin-top:16px" data-fin="1">تسليم وعرض النتيجة</button>';
+  }
+  h += '<button type="button" class="btn ghost" style="width:100%;margin-top:8px" data-restart="1">إعادة ضبط الاختبار</button>';
+  var el = document.getElementById("side");
+  el.innerHTML = h;
+  el.classList.toggle("show", !!S.menu);
+  document.getElementById("scrim").classList.toggle("show", !!S.menu);
+}
+
+document.getElementById("scrim").onclick = function() { S.menu = false; side(); };
+document.getElementById("rulesModal").onclick = function(e) { if (e.target.id === "rulesModal") e.target.classList.remove("show"); };
+
+/* ================= معالجة النقرات والأحداث ================= */
+document.addEventListener("click", function(e) {
+  var t = e.target.closest("[data-k],[data-h],[data-n],[data-prev],[data-skip],[data-flag],[data-menu],[data-close-menu],[data-g],[data-go],[data-fin],[data-restart],[data-mode],[data-sec],[data-begin],[data-wa],[data-rf],[data-say],[data-open-rules],[data-close-rules],[data-resume],[data-cert],[data-retry-wrong],[data-resend]");
+  if (!t) return;
+
+  if (t.dataset.say) { speakEn(t.dataset.say); }
+  else if (t.dataset.closeMenu) { S.menu = false; side(); }
+  else if (t.dataset.openRules) { document.getElementById("rulesModal").classList.add("show"); }
+  else if (t.dataset.closeRules) { document.getElementById("rulesModal").classList.remove("show"); }
+  else if (t.dataset.resume) {
+    var saved = loadProgress();
+    if (saved) {
+      Object.assign(S, saved, { started: true, fin: false, menu: false, hint: false, retryMode: false, revFilter: "all", open: [true], celebrated: false });
+      if (S.sec !== "vocab" && S.sec !== "grammar") S.sec = "vocab";
+      S.open[S.qs[S.i].lv] = true;
+      startTimer(); draw();
+      showToast("تم استكمال جلستك السابقة!");
+    }
+  }
+  else if (t.dataset.retryWrong) {
+    var missed = S.qs.filter(function(q, idx) { return !S.r[idx]; }).map(function(q) {
+      return { idx: q.idx, lv: q.lv, s: q.s, a: q.a, k: q.k, p: q.p, o: q.k ? q.o.slice() : sh(q.o.slice()), e: q.e, h: q.h };
+    });
+    if (missed.length) {
+      var prevName = S.name;
+      init(true, { list: missed, section: S.sec });
+      S.name = prevName;
+      draw();
+    }
+  }
+  else if (t.dataset.resend) { sendToSheets(); }
+  else if (t.dataset.cert) { downloadCertificate(); }
+  else if (t.dataset.sec) {
+    var inp2 = document.getElementById("stName");
+    if (inp2) S.name = inp2.value.trim();
+    S.sec = t.dataset.sec;
+    init(false, null, S.sec);
+    welcome();
+  }
+  else if (t.dataset.mode) {
+    var inp = document.getElementById("stName");
+    if (inp) S.name = inp.value.trim();
+    S.timed = t.dataset.mode === "timed";
+    welcome();
+  }
+  else if (t.dataset.begin) {
+    requireName(function() {
+      S.started = true;
+      startTimer();
+      draw();
+      window.scrollTo(0, 0);
+    });
+  }
+  else if (t.dataset.k !== undefined && S.started && S.p[S.i] === undefined && !S.fin) {
+    var k = +t.dataset.k, q = S.qs[S.i], ok = q.o[k] === q.a;
+    S.p[S.i] = k; S.r[S.i] = ok;
+    if (ok) { S.sc++; S.streak++; S.best = Math.max(S.best, S.streak); sfxOK(); burst(24, innerWidth / 2, innerHeight * 0.3); }
+    else { S.streak = 0; sfxNO(); }
+    draw();
+  }
+  else if (t.dataset.h) { S.hint = !S.hint; draw(); }
+  else if (t.dataset.flag) { S.flags[S.i] = !S.flags[S.i]; draw(); }
+  else if (t.dataset.prev && S.i > 0) { S.i--; S.open[S.qs[S.i].lv] = true; S.hint = false; draw(); window.scrollTo(0, 0); }
+  else if (t.dataset.skip) {
+    var nxt = (S.i + 1) % S.qs.length;
+    S.i = nxt; S.open[S.qs[nxt].lv] = true; S.hint = false; draw(); window.scrollTo(0, 0);
+  }
+  else if (t.dataset.n) {
+    var n = nx();
+    if (n < 0) { result(); }
+    else { S.i = n; S.open[S.qs[n].lv] = true; S.hint = false; draw(); window.scrollTo(0, 0); }
+  }
+  else if (t.dataset.menu) { S.menu = true; side(); }
+  else if (t.dataset.g) { S.open[+t.dataset.g] = !S.open[+t.dataset.g]; side(); }
+  else if (t.dataset.go !== undefined) {
+    var goIdx = +t.dataset.go;
+    var goNow = function() { S.i = goIdx; S.fin = false; S.hint = false; S.menu = false; draw(); window.scrollTo(0, 0); };
+    if (!S.started) { requireName(function() { S.started = true; startTimer(); goNow(); }); return; }
+    goNow();
+  }
+  else if (t.dataset.fin) { S.menu = false; result(); }
+  else if (t.dataset.restart) { clearProgress(); init(false); window.scrollTo(0, 0); }
+  else if (t.dataset.wa) { sendWhatsApp(); }
+  else if (t.dataset.rf) {
+    S.revFilter = t.dataset.rf;
+    document.querySelectorAll(".tab").forEach(function(b) { b.classList.toggle("act", b.dataset.rf === S.revFilter); });
+    var list = document.getElementById("revList");
+    if (list) list.innerHTML = buildReviewHtml();
+  }
+});
+
+/* ================= دعم لوحة المفاتيح والسحب باللمس ================= */
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") document.getElementById("rulesModal").classList.remove("show");
+  if (!S || !S.started || S.fin || e.target.tagName === "INPUT") return;
+  var key = e.key.toUpperCase();
+  var idx = "ABCD".indexOf(key);
+  if (idx >= 0 && S.p[S.i] === undefined) {
+    var btn = document.querySelector('.opt[data-k="' + idx + '"]');
+    if (btn) btn.click();
+  } else if (e.key === "Enter" && S.p[S.i] !== undefined) {
+    var nxt = document.querySelector('[data-n="1"]');
+    if (nxt) nxt.click();
+  }
+});
+
+var touchX = 0, touchY = 0;
+document.addEventListener("touchstart", function(e) {
+  if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
+}, { passive: true });
+document.addEventListener("touchend", function(e) {
+  if (!S || !S.started || S.fin || S.menu || !e.changedTouches.length) return;
+  var dx = e.changedTouches[0].clientX - touchX;
+  var dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    if (dx < 0 && S.i < S.qs.length - 1) { S.i++; S.hint = false; draw(); }
+    else if (dx > 0 && S.i > 0) { S.i--; S.hint = false; draw(); }
+  }
+}, { passive: true });
+
+/* تشغيل التطبيق */
+init(false);
+</script>
+</body>
+</html>
