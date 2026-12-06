@@ -35,6 +35,8 @@ tr.detail td { white-space:normal; background:rgba(124,108,255,.06); direction:l
 .bdg { display:inline-block; padding:1px 8px; border-radius:99px; font-size:11.5px; font-weight:800; white-space:nowrap; }
 .bdg.ex { background:rgba(34,197,94,.18); color:#22c55e; border:1px solid rgba(34,197,94,.45); }
 .bdg.pr { background:rgba(245,158,11,.16); color:#f59e0b; border:1px solid rgba(245,158,11,.45); }
+.bdg.en { background:rgba(99,102,241,.16); color:#6366f1; border:1px dashed rgba(99,102,241,.55); }
+tr.ent > td { font-style:italic; }
 tr.prac > td { opacity:.82; }
 .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-weight:800; font-size:12.5px; }
 .g { background:rgba(46,230,168,.18); color:var(--ok); } .y { background:rgba(255,201,77,.2); color:var(--gold); } .r { background:rgba(255,92,114,.18); color:var(--no); }
@@ -86,7 +88,7 @@ button.danger[disabled] { opacity:.45; cursor:not-allowed; }
     <div class="tools">
       <input id="q" placeholder="🔍 بحث بالاسم" style="flex:1;min-width:160px">
       <select id="fSec"><option value="all">كل الأقسام</option><option value="vocab">معاني المفردات</option><option value="grammar">القواعد</option></select>
-      <select id="fMode"><option value="all">كل الأنظمة</option><option value="exam">محاكاة امتحان</option><option value="free">تدريب حر</option><option value="retry">تدريب الأخطاء</option></select>
+      <select id="fMode"><option value="all">كل الأنظمة</option><option value="exam">محاكاة امتحان</option><option value="free">تدريب حر</option><option value="retry">تدريب الأخطاء</option><option value="start">داخل ولم يسلّم</option></select>
       <label><input type="checkbox" id="fBest"> أفضل محاولة لكل طالب</label>
       <button id="btnCsv" type="button">⬇️ تصدير CSV</button>
       <button id="btnDel" type="button" class="danger" disabled>🗑️ حذف المحدد</button>
@@ -131,6 +133,8 @@ function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replac
 function fmt(sec) { sec = sec | 0; var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
 function cls(p) { return p >= 75 ? "g" : p >= 50 ? "y" : "r"; }
 function nkey(n) { return String(n).replace(/\s+/g, " ").trim().toLowerCase(); }
+function isStart(r) { return String(r.mode || "").indexOf("start") === 0; }
+function intentOf(r) { var p = String(r.mode || "").split(":"); return p[1] || "free"; }
 
 function showMsg(t) { $("msg").innerHTML = t ? '<div class="msg err">' + esc(t) + '</div>' : ""; }
 
@@ -215,9 +219,10 @@ async function loadInner() {
 function filtered() {
   var q = nkey($("q").value), m = $("fMode").value, out = rows.filter(function(r) {
     var sc = $("fSec") ? $("fSec").value : "all";
-    return (!q || nkey(r.name).indexOf(q) > -1) && (m === "all" || r.mode === m) && (sc === "all" || r.section === sc);
+    return (!q || nkey(r.name).indexOf(q) > -1) && (m === "all" || (isStart(r) ? "start" : r.mode) === m) && (sc === "all" || r.section === sc);
   });
   if ($("fBest").checked) {
+    out = out.filter(function(r) { return !isStart(r); });
     var best = {};
     out.forEach(function(r) { var k = nkey(r.name); if (!best[k] || r.percent > best[k].percent || (r.percent === best[k].percent && r.ts > best[k].ts)) best[k] = r; });
     out = Object.keys(best).map(function(k) { return best[k]; });
@@ -231,16 +236,18 @@ function filtered() {
 }
 
 function render() {
-  var all = rows.filter(function(r) { return r.mode === "exam"; });   // الإحصائيات للامتحان الرسمي فقط
-  var prac = rows.length - all.length;
-  var students = {}; rows.forEach(function(r) { students[nkey(r.name)] = 1; });
+  var results = rows.filter(function(r) { return !isStart(r); });
+  var entries = rows.filter(function(r) { return isStart(r); });
+  var all = results.filter(function(r) { return r.mode === "exam"; });   // الإحصائيات للامتحان الرسمي فقط
+  var prac = results.length - all.length;
+  var students = {}; results.forEach(function(r) { students[nkey(r.name)] = 1; });
   var avg = all.length ? Math.round(all.reduce(function(s, r) { return s + r.percent; }, 0) / all.length) : 0;
   var top = all.reduce(function(m, r) { return Math.max(m, r.percent); }, 0);
   var avgT = all.length ? all.reduce(function(s, r) { return s + r.seconds; }, 0) / all.length : 0;
   var pass = all.filter(function(r) { return r.percent >= 50; }).length;
 
   $("kpis").innerHTML = [
-    [Object.keys(students).length, "عدد الطلاب (كل من دخل)"], [all.length, "محاولات الامتحان"], [prac, "محاولات التدريب"], [avg + "%", "متوسط الامتحان"],
+    [Object.keys(students).length, "عدد الطلاب (كل من دخل)"], [all.length, "محاولات الامتحان"], [prac, "محاولات التدريب"], [entries.length, "دخلوا ولم يكملوا"], [avg + "%", "متوسط الامتحان"],
     [top + "%", "أعلى درجة (امتحان)"], [all.length ? Math.round(pass / all.length * 100) + "%" : "—", "نسبة النجاح (50%+)"], [fmt(avgT), "متوسط زمن الامتحان"]
   ].map(function(k) { return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join("");
 
@@ -260,19 +267,21 @@ function render() {
 
   var modeName = { exam: "امتحان", free: "حر", retry: "أخطاء" };
   $("tb").innerHTML = filtered().map(function(r, i) {
-    return '<tr class="row' + (r.mode === "exam" ? "" : " prac") + '" data-i="' + i + '"><td class="selcol"><input type="checkbox" class="pick" data-id="' + esc(r.id) + '"></td><td><strong>' + esc(r.name) + '</strong> ' + (r.mode === "exam" ? '<span class="bdg ex">امتحان رسمي</span>' : '<span class="bdg pr">' + (r.mode === "retry" ? "تدريب أخطاء" : "تدريب حر") + ' · غير رسمي</span>') + '</td>'
+    var ent = isStart(r);
+    var ans = ent ? (r.score + r.wrong) : 0;
+    return '<tr class="row' + (ent ? " ent" : (r.mode === "exam" ? "" : " prac")) + '" data-i="' + i + '"><td class="selcol"><input type="checkbox" class="pick" data-id="' + esc(r.id) + '"></td><td><strong>' + esc(r.name) + '</strong> ' + (ent ? '<span class="bdg en">داخل الآن · لم يسلّم</span>' : (r.mode === "exam" ? '<span class="bdg ex">امتحان رسمي</span>' : '<span class="bdg pr">' + (r.mode === "retry" ? "تدريب أخطاء" : "تدريب حر") + ' · غير رسمي</span>')) + '</td>'
       + '<td>' + new Date(r.ts).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" }) + '</td>'
-      + '<td><span class="pill ' + cls(r.percent) + '">' + r.score + '/' + r.total + ' · ' + r.percent + '%</span></td>'
+      + '<td>' + (ent ? '<span class="muted">أجاب ' + ans + '/' + (r.total || 0) + ' · ✓ ' + r.score + ' · ✗ ' + r.wrong + '</span>' : '<span class="pill ' + cls(r.percent) + '">' + r.score + '/' + r.total + ' · ' + r.percent + '%</span>') + '</td>'
       + '<td>' + fmt(r.seconds) + '</td><td>' + (r.section === "vocab" ? "معاني المفردات" : r.section === "grammar" ? "القواعد" : esc(r.section)) + '</td>'
-      + '<td>' + (modeName[r.mode] || esc(r.mode)) + '</td></tr>'
-      + '<tr class="detail" style="display:none"><td colspan="7">' + (r.missed ? String(r.missed).split(" | ").map(function(s) { return "• " + esc(s); }).join("<br>") : "✅ لا توجد أخطاء") + '</td></tr>';
+      + '<td>' + (ent ? (intentOf(r) === "exam" ? "محاكاة امتحان · داخل" : intentOf(r) === "retry" ? "تدريب أخطاء · داخل" : "تدريب حر · داخل") : (modeName[r.mode] || esc(r.mode))) + '</td></tr>'
+      + '<tr class="detail" style="display:none"><td colspan="7">' + (ent ? (r.missed ? 'أخطأ في: ' + String(r.missed).split(" | ").map(function(s) { return esc(s); }).join("<br>• ") : 'لسه ماجاوبش أي سؤال.') : (r.missed ? String(r.missed).split(" | ").map(function(s) { return "• " + esc(s); }).join("<br>") : "✅ لا توجد أخطاء")) + '</td></tr>';
   }).join("") || '<tr><td colspan="7" class="muted">لا توجد نتائج.</td></tr>';
   syncPickUI();
 }
 
 function csv() {
   var head = ["الاسم","التاريخ","الدرجة","من","النسبة","الأخطاء","غير المجابة","الزمن (ث)","القسم","النطام"];
-  var lines = [head.join(",")].concat(filtered().map(function(r) {
+  var lines = [head.join(",")].concat(filtered().filter(function(r) { return !isStart(r); }).map(function(r) {
     return [r.name, new Date(r.ts).toLocaleString("ar-EG"), r.score, r.total, r.percent, r.wrong, r.skipped, r.seconds, r.section, r.mode]
       .map(function(v) { v = String(v).replace(/"/g, '""'); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v + '"'; }).join(",");
   }));
