@@ -2135,6 +2135,35 @@ function sendStatusError(msg, withRetry) {
   }
 }
 
+var lastProgAt = 0, lastProgCount = -1;
+function logStart(force) {
+  try {
+    if (!S || !S.started) return;
+    var right = 0, wrong = 0, missed = [];
+    for (var i = 0; i < S.qs.length; i++) {
+      if (S.p[i] === undefined) continue;
+      if (S.r[i]) right++; else { wrong++; missed.push(S.qs[i].s); }
+    }
+    var answered = right + wrong, now = Date.now();
+    if (!force) {
+      if (answered === lastProgCount) return;
+      if (now - lastProgAt < 12000) return;      // كتابة واحدة كل ١٢ ثانية على الأكثر
+    }
+    lastProgAt = now; lastProgCount = answered;
+    var intent = S.retryMode ? "retry" : (S.timed ? "exam" : "free");
+    var payload = {
+      api: "start", id: S.aid, name: S.name, section: S.sec, mode: intent, ts: now,
+      right: right, wrong: wrong, total: S.qs.length,
+      seconds: (S.elapsed | 0), missed: missed.join(" | ").slice(0, 4000)
+    };
+    var r = hostedRunner();
+    if (r) { try { r.startAttempt(payload); } catch (e) {} return; }
+    if (!SHEETS_URL) return;
+    fetch(SHEETS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(function () {});
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", function () { if (document.hidden) logStart(true); });
+
 function sendToSheets() {
   var st = document.getElementById("sendStatus");
   if (!st) return;
@@ -2331,7 +2360,7 @@ document.addEventListener("click", function(e) {
       Object.assign(S, saved, { started: true, fin: false, menu: false, hint: false, retryMode: false, revFilter: "all", open: [true], celebrated: false });
       if (S.sec !== "vocab" && S.sec !== "grammar") S.sec = "vocab";
       S.open[S.qs[S.i].lv] = true;
-      startTimer(); draw();
+      startTimer(); logStart(true); draw();
       showToast("تم استكمال جلستك السابقة!");
     }
   }
@@ -2364,6 +2393,7 @@ document.addEventListener("click", function(e) {
   else if (t.dataset.begin) {
     requireName(function() {
       S.started = true;
+      logStart(true);
       startTimer();
       draw();
       window.scrollTo(0, 0);
@@ -2372,6 +2402,7 @@ document.addEventListener("click", function(e) {
   else if (t.dataset.k !== undefined && S.started && S.p[S.i] === undefined && !S.fin) {
     var k = +t.dataset.k, q = S.qs[S.i], ok = q.o[k] === q.a;
     S.p[S.i] = k; S.r[S.i] = ok;
+    setTimeout(function () { logStart(false); }, 400);
     if (ok) { S.sc++; S.streak++; S.best = Math.max(S.best, S.streak); sfxOK(); burst(24, innerWidth / 2, innerHeight * 0.3); }
     else { S.streak = 0; sfxNO(); }
     draw();
@@ -2440,4 +2471,4 @@ document.addEventListener("touchend", function(e) {
 init(false);
 </script>
 </body>
-</html>
+  </html>
