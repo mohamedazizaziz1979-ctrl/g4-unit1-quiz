@@ -2135,7 +2135,7 @@ function sendStatusError(msg, withRetry) {
   }
 }
 
-var lastProgAt = 0, lastProgCount = -1;
+var lastProgAt = 0, lastProgCount = -1, progTimer = null;
 function logStart(force) {
   try {
     if (!S || !S.started) return;
@@ -2147,7 +2147,10 @@ function logStart(force) {
     var answered = right + wrong, now = Date.now();
     if (!force) {
       if (answered === lastProgCount) return;
-      if (now - lastProgAt < 12000) return;      // كتابة واحدة كل ١٢ ثانية على الأكثر
+      if (now - lastProgAt < 12000) {            // كتابة واحدة كل ١٢ ثانية على الأكثر، ومعاها كتابة أخيرة مؤجلة
+        if (!progTimer) progTimer = setTimeout(function () { progTimer = null; logStart(false); }, 12000 - (now - lastProgAt) + 200);
+        return;
+      }
     }
     lastProgAt = now; lastProgCount = answered;
     var intent = S.retryMode ? "retry" : (S.timed ? "exam" : "free");
