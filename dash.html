@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة المعلم | Grade 5 - Unit 2</title>
+<title>لوحة المعلم | Grade 4 - Unit 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root { --bg:#EEF2FC; --card:#fff; --ink:#121833; --mut:#566085; --line:rgba(20,30,65,.13); --ac:#6352F5; --ok:#059669; --no:#E11D48; --gold:#D97706; color-scheme: light dark; }
@@ -347,6 +347,20 @@ document.addEventListener("change", function (e) {
       });
     } else {
       try { j = await postJson({ api: "deleteRows", key: (BOOT_KEY || cfg.key), confirm: "DELETE_ROWS", ids: ids }); } catch (e) { j = null; }
+      if (!j || !j.ok) {
+        // القراءة عبر jsonp شغالة، لكن رد الحذف (POST) بيتحجب بسبب CORS.
+        // بنتأكد من الشيت نفسه: لو الصفوف اختفت يبقى الحذف نجح.
+        await new Promise(function (r) { setTimeout(r, 1800); });
+        try {
+          var chkUrl = cfg.url + (cfg.url.indexOf("?") > -1 ? "&" : "?") + "api=results&key=" + encodeURIComponent((BOOT_KEY || cfg.key)) + "&t=" + Date.now();
+          var chk = await jsonp(chkUrl, 10000);
+          if (chk && chk.ok) {
+            var left = {}; (chk.rows || []).forEach(function (x) { left[String(x.id)] = 1; });
+            var still = ids.filter(function (x) { return left[String(x)]; });
+            if (!still.length) j = { ok: true, deleted: ids.length };
+          }
+        } catch (e2) {}
+      }
     }
     by.disabled = false; by.textContent = "احذف نهائيًا";
     if (j && j.ok) {
