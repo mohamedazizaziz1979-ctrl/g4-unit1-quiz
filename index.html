@@ -1561,6 +1561,37 @@ function buildSet(section) {
   return shuf(bank).slice(0, PER);
 }
 
+/* ===== التلميح الذكي: معاني عربي للكلمات + قاعدة لقواعد الجرامر ===== */
+var HINT_GLOSS = {"10-year-old": "الطريقة الصح لكتابة العمر قبل الاسم، يعني «عنده ١٠ سنين»","Suddenly": "فجأة، من غير مقدمات","amazing": "رائع، حاجة تخلّي الواحد ينبهر","beautiful": "جميل، حلو المنظر","body": "الجسم كله","break": "وقت الراحة بين الحصص","breakfast": "أول وجبة في اليوم","breath": "النفس اللي بتاخده لما تتنفس بعمق","brown": "لون الخبز الصحي","brushes": "ينضّف أسنانه بالفرشاة","butterflies": "حشرات بأجنحة ملوّنة جميلة","characters": "الناس أو الحيوانات اللي في القصة","clever": "ذكي وسريع الفهم","coins": "قطع الفلوس المعدن","colourful": "مليان ألوان زاهية","delicious": "طعمه لذيذ جدًا","do": "يعمل كويس في المدرسة (do well)","ears": "بيهم بالصوت","easy": "بسيط ومش صعب","energy": "القوة اللي بتخليك تلعب وتتحرك","enough": "بالقدر الكافي، مش ناقص","eyes": "بيهم بالشوف","five": "العدد اللي بيوصف الحواس","get dressed": "يلبس هدومه","good": "ممتاز، درجة عالية (معنى excellent)","habits": "عادات بتعملها كل يوم","hands": "بيهم باللمس","hard": "عكس الطري (ناشف وصلب)","has": "يمتلك حاجة","healthy": "مفيد للصحة","hearing": "حاسة السمع","hungry": "جعان، عايز ياكل","including": "ومعاه كمان، بيشمل","late": "متأخر، عكس بدري","less": "أقل، عكس more","market": "مكان بيبيعوا فيه أكل","mind": "العقل اللي بيفكر","more": "أكتر، عكس less","nose": "بيهم بالشم","orange juice": "عصير البرتقان","others": "الناس التانية، مش انت لوحدك","owner": "صاحب المكان","pocket": "الجيب اللي في الهدوم","problem": "المشكلة اللي بتحصل في القصة","ringing": "صوت رنّة زي صوت العملات","routine": "نفس ترتيب الأعمال كل يوم","safe": "في أمان، بعيد عن الخطر","same": "زي بعض، مش مختلف","senses": "الحواس الخمس","setting": "مكان وزمان القصة","sharp": "حاد وذكي (للعقل)","singing": "بيغنّوا","smoke": "الدخان اللي بيطلع من النار","snack": "أكلة صغيرة بين الوجبات","snacks": "أكلات صغيرة بين الوجبات","soup": "شوربة، الأكل السايل السخن","sweets": "حلويات سكرية","takes": "بياخد (فيتامينات أو دش)","together": "مع بعض في نفس الوقت","tongue": "الجزء اللي في بقك اللي بيعرف الطعم","understand": "يفهم ويعرف معنى الحاجة","unhealthy": "مضر بالصحة، عكس healthy","useful": "مفيد ونافع","vegetables": "خضار","vitamins": "فيتامينات في الفاكهة والخضار","voices": "أصوات الناس","water": "ميّة، لازم نشرب منها كتير","weak": "ضعيف، عكس قوي","wonderful": "رائع جدًا (معنى amazing)"};
+function grammarHint(q) {
+  var a = String(q.a || ""), opts = (q.o || []).map(String);
+  var low = opts.map(function (x) { return x.toLowerCase(); });
+  function all(re) { return low.every(function (x) { return re.test(x); }); }
+  if (/^(first|next|then|finally|after that)$/.test(a.toLowerCase()))
+    return "ده سؤال ترتيب خطوات: الأول First، بعدها Next، بعدها Then، وفي الآخر Finally أو After that.";
+  if (all(/^(am|is|are|be)$/))
+    return "فعل be بيتحدد بالفاعل: I معاها am، و he / she / it معاها is، و we / you / they معاها are.";
+  if (all(/^(at|in|on|for|of|by|from|through|between|during|after|about|with)$/))
+    return "ده حرف جر. بص على الكلمة اللي قبل الفراغ واللي بعده، وافتكر التعبير اللي خدناه في الدرس.";
+  if (/^to\s/.test(a.toLowerCase()))
+    return "بعد want و it is important بنحط to + الفعل في المصدر، زي to have و to drink.";
+  if (a.toLowerCase() === "can")
+    return "عشان تتكلم عن القدرة بنستخدم can + الفعل المجرد من غير to.";
+  if (/^let'?s$|^let$|^lets$/.test(a.toLowerCase()))
+    return "الاقتراح الجماعي بيبدأ بـ Let's + الفعل.";
+  return "شوف الفاعل الأول: لو الفاعل مفرد غائب (he / she / it أو اسم شخص واحد) الفعل بياخد s أو es، ولو الفاعل جمع أو I / we / you / they الفعل بيبقى مجرد من غير s.";
+}
+function hintText(q) {
+  if (!q) return "";
+  if (q.h) return q.h;
+  var a = String(q.a || "");
+  if (S && S.sec === "grammar") return grammarHint(q);
+  var g = HINT_GLOSS[a] || HINT_GLOSS[a.toLowerCase()];
+  var t = g ? ("المعنى المطلوب: " + g) : "فكّر في الكلمة اللي معناها يناسب الجملة.";
+  if (a) t += " — الكلمة تبدأ بحرف «" + a.charAt(0) + "» وعدد حروفها " + a.replace(/\s/g, "").length + ".";
+  return t;
+}
+
 /* ================= المتغيرات والعناصر ================= */
 var S = null, timerIv = null;
 var app = document.getElementById("app"), dock = document.getElementById("dock");
@@ -1660,20 +1691,53 @@ var sfxNO = function() { tone(180, 0.24, "sawtooth", 0.12); };
 var sfxWin = function() { [523, 659, 784, 1046].forEach(function(f, i) { setTimeout(function() { tone(f, 0.22, "sine", 0.22); }, i * 140); }); };
 
 /* ============ النطق الصوتي للجمل الإنجليزية ============ */
+function pickEnVoice() {
+  try {
+    var vs = window.speechSynthesis.getVoices() || [];
+    if (!vs.length) return null;
+    var want = "google uk english male";
+    var v = vs.filter(function (x) { return String(x.name || "").toLowerCase() === want; })[0];
+    if (!v) v = vs.filter(function (x) {
+      var n = String(x.name || "").toLowerCase(), l = String(x.lang || "").toLowerCase();
+      return /^en[-_]?gb/.test(l) && /(male|daniel|arthur|george|oliver)/.test(n) && !/female/.test(n);
+    })[0];
+    if (!v) v = vs.filter(function (x) { return /^en[-_]?gb/.test(String(x.lang || "").toLowerCase()); })[0];
+    if (!v) v = vs.filter(function (x) { return /^en[-_]/.test(String(x.lang || "").toLowerCase()); })[0];
+    return v || null;
+  } catch (e) { return null; }
+}
+var enVoice = null;
+if ("speechSynthesis" in window) {
+  enVoice = pickEnVoice();
+  try {
+    window.speechSynthesis.onvoiceschanged = function () { enVoice = pickEnVoice(); };
+  } catch (e) {}
+}
 function speakEn(txt) {
   if (!("speechSynthesis" in window)) {
     showToast("المتصفح لا يدعم النطق الصوتي.");
     return;
   }
-  try {
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(txt);
-    u.lang = "en-US";
-    u.rate = 0.92;
-    window.speechSynthesis.speak(u);
-  } catch (e) {
-    showToast("تعذر تشغيل الصوت.");
+  function say() {
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      var v = enVoice || pickEnVoice();
+      if (v) { u.voice = v; u.lang = v.lang || "en-GB"; } else { u.lang = "en-GB"; }
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      showToast("تعذر تشغيل الصوت.");
+    }
   }
+  if (!enVoice && (!window.speechSynthesis.getVoices() || !window.speechSynthesis.getVoices().length)) {
+    var done = false;
+    var once = function () { if (done) return; done = true; enVoice = pickEnVoice(); say(); };
+    try { window.speechSynthesis.addEventListener("voiceschanged", once); } catch (e) {}
+    setTimeout(once, 600);
+    return;
+  }
+  say();
 }
 
 /* ============ الكونفيتي ============ */
@@ -1932,7 +1996,7 @@ function draw() {
     h += '<button type="button" class="hintbtn" data-h="1">' + (S.hint ? "إخفاء التلميح" : ic("i-star", 14) + ' تلميح ذكي') + '</button>';
   }
   h += '<button type="button" class="hintbtn rule" data-open-rules="1">📘 ملخص الدرس</button></div>';
-  if (!done && S.hint) h += '<div class="hint" dir="ltr" style="text-align:left">' + q.h + '</div>';
+  if (!done && S.hint) h += '<div class="hint" dir="rtl" style="text-align:right">' + escHtml(hintText(q)) + '</div>';
   h += '</div><div class="opts">';
 
   q.o.forEach(function(t, k) {
@@ -2474,4 +2538,4 @@ document.addEventListener("touchend", function(e) {
 init(false);
 </script>
 </body>
-  </html>
+</html>
