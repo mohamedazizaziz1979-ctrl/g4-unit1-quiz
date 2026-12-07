@@ -2442,6 +2442,10 @@ function side() {
     + '<span>' + answered + ' / ' + total + '</span>'
     + '<button type="button" class="side-close" data-close-menu="1" aria-label="إغلاق القائمة">✕</button>'
     + '</div></div>';
+  h += '<div class="voicebox"><div class="vb-h">🔊 صوت قراءة الأسئلة</div>'
+    + '<select id="voiceSel" class="voice-sel"></select>'
+    + '<button type="button" class="hintbtn" style="margin-top:8px" data-voicetest="1">تجربة الصوت</button>'
+    + '<div class="vb-note" id="voiceNote"></div></div>';
   if (S.retryMode) {
     h += '<div class="grp open"><div class="grp-b">';
     S.qs.forEach(function(q, k) {
@@ -2464,11 +2468,7 @@ function side() {
     h += '<button type="button" class="btn" style="width:100%;margin-top:16px" data-fin="1">تسليم وعرض النتيجة</button>';
   }
   h += '<button type="button" class="btn ghost" style="width:100%;margin-top:8px" data-restart="1">إعادة ضبط الاختبار</button>';
-  h += '<div class="voicebox"><div class="vb-h">🔊 صوت قراءة الأسئلة</div>'
-    + '<select id="voiceSel" class="voice-sel"></select>'
-    + '<button type="button" class="hintbtn" style="margin-top:8px" data-voicetest="1">تجربة الصوت</button>'
-    + '<div class="vb-note" id="voiceNote"></div></div>'
-    + '<div class="build">' + BUILD + '</div>';
+  h += '<div class="build">' + BUILD + '</div>';
   var el = document.getElementById("side");
   el.innerHTML = h;
   el.classList.toggle("show", !!S.menu);
