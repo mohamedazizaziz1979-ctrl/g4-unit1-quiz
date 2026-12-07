@@ -1715,7 +1715,7 @@ var sfxWin = function() { [523, 659, 784, 1046].forEach(function(f, i) { setTime
 /* ============ النطق الصوتي للجمل الإنجليزية ============ */
 /* الأصوات: أندرويد بياخد الأصوات من محرك النظام، فأسماء زي "Google UK English Male"
    موجودة على الديسكتوب بس. عشان كده بنحل ٥ خانات بس من الأصوات اللي الجهاز بيعرضها فعلاً. */
-var BUILD = "v12 · 7 Dec";
+var BUILD = "v13 · 7 Dec";
 var VOICE_KEY = "qx.voice";
 function vName(v) { return String((v && v.name) || ""); }
 function vLang(v) { return String((v && v.lang) || "").toLowerCase().replace("_", "-"); }
@@ -2498,8 +2498,8 @@ document.addEventListener("change", function (e) {
   if (!e.target || e.target.id !== "voiceSel") return;
   saveVoiceName(e.target.value || "");
   refreshVoice();
-  var note = document.getElementById("voiceNote");
-  if (note) note.textContent = enVoice ? ("الصوت الحالي: " + enVoice.name) : "مفيش صوت متاح على الجهاز.";
+  fillVoiceSel();
+  if (S && S.started && !S.fin) draw();   /* عشان سطر الصوت تحت زر السماعة يتحدّث فورًا */
 });
 document.getElementById("scrim").onclick = function() { S.menu = false; side(); };
 document.getElementById("rulesModal").onclick = function(e) { if (e.target.id === "rulesModal") e.target.classList.remove("show"); };
@@ -2631,4 +2631,4 @@ document.addEventListener("touchend", function(e) {
 init(false);
 </script>
 </body>
-        </html>
+  </html>
