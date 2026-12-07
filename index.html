@@ -660,6 +660,26 @@ html[data-theme="light"] .mesh i {
   margin-top: 14px;
 }
 
+.voicebox {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--ac2);
+  border-radius: 14px;
+  background: var(--sf2);
+}
+.vb-h { font: 700 13px "Cairo", sans-serif; margin-bottom: 8px; }
+.voice-sel {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ac2);
+  background: var(--sf);
+  color: var(--ink);
+  font: 600 13px "Cairo", sans-serif;
+}
+.vb-note { margin-top: 8px; font-size: 11.5px; color: var(--ink); opacity: 0.8; }
+.build { margin-top: 14px; text-align: center; font-size: 11px; opacity: 0.55; }
+
 .hintbtn {
   background: var(--ac2-soft);
   border: 1px solid var(--ac2);
@@ -1706,12 +1726,52 @@ function pickEnVoice() {
     return v || null;
   } catch (e) { return null; }
 }
-var enVoice = null;
-if ("speechSynthesis" in window) {
-  enVoice = pickEnVoice();
+var BUILD = "v11 · 7 Dec";
+var VOICE_KEY = "qx.voice";
+function savedVoiceName() { try { return localStorage.getItem(VOICE_KEY) || ""; } catch (e) { return ""; } }
+function saveVoiceName(n) { try { localStorage.setItem(VOICE_KEY, n); } catch (e) {} }
+function voiceBySaved() {
   try {
-    window.speechSynthesis.onvoiceschanged = function () { enVoice = pickEnVoice(); };
+    var want = savedVoiceName();
+    if (!want) return null;
+    var vs = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < vs.length; i++) if (String(vs[i].name) === want) return vs[i];
   } catch (e) {}
+  return null;
+}
+var enVoice = null;
+function refreshVoice() { enVoice = voiceBySaved() || pickEnVoice(); return enVoice; }
+if ("speechSynthesis" in window) {
+  refreshVoice();
+  try {
+    window.speechSynthesis.onvoiceschanged = function () {
+      refreshVoice();
+      fillVoiceSel();
+    };
+  } catch (e) {}
+}
+function fillVoiceSel() {
+  var sel = document.getElementById("voiceSel");
+  if (!sel) return;
+  var vs = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+  var cur = enVoice ? String(enVoice.name) : "";
+  var opts = "";
+  var ens = vs.filter(function (v) { return /^en[-_]/i.test(String(v.lang || "")); });
+  var others = vs.filter(function (v) { return !/^en[-_]/i.test(String(v.lang || "")); });
+  function add(list) {
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i], nm = String(v.name);
+      opts += '<option value="' + escHtml(nm) + '"' + (nm === cur ? " selected" : "") + '>' + escHtml(nm) + " — " + escHtml(String(v.lang)) + '</option>';
+    }
+  }
+  if (!vs.length) {
+    opts = '<option value="">جارٍ تحميل أصوات الجهاز…</option>';
+  } else {
+    add(ens); add(others);
+  }
+  sel.innerHTML = opts;
+  var note = document.getElementById("voiceNote");
+  if (note) note.textContent = cur ? ("الصوت الحالي: " + cur) : "مفيش صوت متاح على الجهاز.";
 }
 function speakEn(txt) {
   if (!("speechSynthesis" in window)) {
@@ -1928,6 +1988,7 @@ function welcome() {
     + '<div class="st-box"><b>' + S.qs.length + '</b><span>سؤالًا في كل محاولة</span></div>'
     + '<div class="st-box"><b>2</b><span>قسمان</span></div>'
     + '<div class="st-box"><b>صوت + شرح</b><span>تعلم تفاعلي</span></div>'
+    + '<div class="st-box"><b>' + BUILD + '</b><span>إصدار الصفحة</span></div>'
     + '</div>'
     + '<div class="form-grp"><label for="stName">الاسم الثلاثي * (إجباري — يظهر في التقرير)</label>'
     + '<input class="inp" id="stName" type="text" autocomplete="name" placeholder="مثال: أحمد محمد علي" value="' + escHtml(S.name) + '" maxlength="60" oninput="this.classList.remove(\'bad\');document.getElementById(\'nameErr\').style.display=\'none\'">'
@@ -2403,21 +2464,35 @@ function side() {
     h += '<button type="button" class="btn" style="width:100%;margin-top:16px" data-fin="1">تسليم وعرض النتيجة</button>';
   }
   h += '<button type="button" class="btn ghost" style="width:100%;margin-top:8px" data-restart="1">إعادة ضبط الاختبار</button>';
+  h += '<div class="voicebox"><div class="vb-h">🔊 صوت قراءة الأسئلة</div>'
+    + '<select id="voiceSel" class="voice-sel"></select>'
+    + '<button type="button" class="hintbtn" style="margin-top:8px" data-voicetest="1">تجربة الصوت</button>'
+    + '<div class="vb-note" id="voiceNote"></div></div>'
+    + '<div class="build">' + BUILD + '</div>';
   var el = document.getElementById("side");
   el.innerHTML = h;
   el.classList.toggle("show", !!S.menu);
   document.getElementById("scrim").classList.toggle("show", !!S.menu);
+  fillVoiceSel();
 }
 
+document.addEventListener("change", function (e) {
+  if (!e.target || e.target.id !== "voiceSel") return;
+  saveVoiceName(e.target.value || "");
+  refreshVoice();
+  var note = document.getElementById("voiceNote");
+  if (note) note.textContent = enVoice ? ("الصوت الحالي: " + enVoice.name) : "مفيش صوت متاح على الجهاز.";
+});
 document.getElementById("scrim").onclick = function() { S.menu = false; side(); };
 document.getElementById("rulesModal").onclick = function(e) { if (e.target.id === "rulesModal") e.target.classList.remove("show"); };
 
 /* ================= معالجة النقرات والأحداث ================= */
 document.addEventListener("click", function(e) {
-  var t = e.target.closest("[data-k],[data-h],[data-n],[data-prev],[data-skip],[data-flag],[data-menu],[data-close-menu],[data-g],[data-go],[data-fin],[data-restart],[data-mode],[data-sec],[data-begin],[data-wa],[data-rf],[data-say],[data-open-rules],[data-close-rules],[data-resume],[data-cert],[data-retry-wrong],[data-resend]");
+  var t = e.target.closest("[data-k],[data-h],[data-n],[data-prev],[data-skip],[data-flag],[data-menu],[data-close-menu],[data-g],[data-go],[data-fin],[data-restart],[data-mode],[data-sec],[data-begin],[data-wa],[data-rf],[data-say],[data-open-rules],[data-close-rules],[data-resume],[data-cert],[data-retry-wrong],[data-resend],[data-voicetest]");
   if (!t) return;
 
   if (t.dataset.say) { speakEn(t.dataset.say); }
+  else if (t.dataset.voicetest) { refreshVoice(); speakEn("This is the reading voice for the questions."); }
   else if (t.dataset.closeMenu) { S.menu = false; side(); }
   else if (t.dataset.openRules) { document.getElementById("rulesModal").classList.add("show"); }
   else if (t.dataset.closeRules) { document.getElementById("rulesModal").classList.remove("show"); }
@@ -2538,4 +2613,4 @@ document.addEventListener("touchend", function(e) {
 init(false);
 </script>
 </body>
-</html>
+  </html>
